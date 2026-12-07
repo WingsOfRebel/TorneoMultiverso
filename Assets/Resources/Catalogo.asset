@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edbff4aaa7e28a844837f473b4a82d0e, type: 3}
+  m_Name: Catalogo
+  m_EditorClassIdentifier: Assembly-CSharp::Catalogo
+  luchadores:
+  - {fileID: 11400000, guid: 6fd49ec688b372843b8c7856f7ace9df, type: 2}
+  - {fileID: 11400000, guid: 07bc21ca55486df4695adde8b0ffdaf0, type: 2}
+  - {fileID: 11400000, guid: 4ba64e4c209d0dd43bddbb6332c7e033, type: 2}
+  - {fileID: 11400000, guid: ad4e0c270a6214c448140287c001b627, type: 2}
+  - {fileID: 11400000, guid: 180a77dd9dbeec844a5effaf399eaa0d, type: 2}
+  - {fileID: 11400000, guid: 5c6f66bb15e32e44eab99c069dd15061, type: 2}
+  - {fileID: 11400000, guid: ab5ca68f057eb4645aa558df14a1274b, type: 2}
+  - {fileID: 11400000, guid: d3d0ff5f2996f274c848aac1ef4b5b7d, type: 2}
+  - {fileID: 11400000, guid: d80705a7138239e44874a1462eb6137f, type: 2}
+  - {fileID: 11400000, guid: 18aa9ed355cae01498fb7e69a9c403b1, type: 2}
+  - {fileID: 11400000, guid: 769e00b054585e14cabf2d105ea300dc, type: 2}
+  - {fileID: 11400000, guid: d74018a9151823e44b27a776f49df0e2, type: 2}
+  escenarios:
+  - nombre: Ruinas del Coloso
+    homenaje: "Campo de batalla cl\xE1sico: piso y tres plataformas"
+    prefab: {fileID: 5086202184626284866, guid: 25514d06aba92984dadfed5cda8deab3, type: 3}
+    vista: {fileID: 21300000, guid: 7a16c27201a2acb4d934bbada1297865, type: 3}
+  - nombre: "Sal\xF3n del Drag\xF3n"
+    homenaje: 'Destino final: un piso grande y plano'
+    prefab: {fileID: 825287696328944167, guid: 04b0ead5aa19485489c0dded242db0d7, type: 3}
+    vista: {fileID: 21300000, guid: e27d101f47e5cb94cb4e11c4d94f0423, type: 3}
+  - nombre: "Selva Luci\xE9rnaga"
+    homenaje: "Homenaje al bosque del Le\xF1ador (Semana 6)"
+    prefab: {fileID: 3013979368635560428, guid: 3194b8e40a1891343b5c36ae8dcf1020, type: 3}
+    vista: {fileID: 21300000, guid: 42d7d9827bd0b4f49a6737320b740fda, type: 3}
+  - nombre: Cripta Olvidada
+    homenaje: Homenaje a la cripta del Cazador (FPS y realidad aumentada)
+    prefab: {fileID: 3393199742499740370, guid: cab4bccb84083534c83faf038fc5f05f, type: 3}
+    vista: {fileID: 21300000, guid: 426b3f3be39f9c44ca723664dff97c6a, type: 3}
+  fuente: {fileID: 12800000, guid: e173a784fc92c8c4483f82ca61c7418e, type: 3}
+  escudo: {fileID: 21300000, guid: 1c7a25b0a0d4f3644a37c77ad8882030, type: 3}
+  punto: {fileID: 21300000, guid: e9f6f9d7ef9c1914e888cf878a5012c5, type: 3}
+  blanco: {fileID: 21300000, guid: 8013a5fad73cc8f4ba1d9230715996a0, type: 3}
+  chispa: {fileID: 21300000, guid: 8f1645553f71ba648b1ef8cd6ebb9885, type: 3}
+  polvo:
+  - {fileID: 21300000, guid: b7717ee80f7dae24289692e5a2fc7bc3, type: 3}
+  - {fileID: 21300000, guid: 05ff5ffb8b66cf74a8d166391f24b3cc, type: 3}
+  - {fileID: 21300000, guid: 853039944d6797b408f6b115f0dfcd2b, type: 3}
+  - {fileID: 21300000, guid: 76875f1b016656340b5efb1204162f3a, type: 3}
+  - {fileID: 21300000, guid: 8ad951b309e054840ad80f8bd69061b9, type: 3}
+  - {fileID: 21300000, guid: 474f1a78b4dbca5479f7654008b69828, type: 3}

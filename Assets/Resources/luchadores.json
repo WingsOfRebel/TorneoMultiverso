@@ -1,0 +1,1391 @@
+{
+ "ppu": 48,
+ "luchadores": [
+  {
+   "id": "Lenador",
+   "escala": 2,
+   "alto": 96,
+   "ancho": 128,
+   "cuerpoIzq": -25,
+   "cuerpoDer": 26,
+   "cuerpoAlto": 64,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 62,
+     "hitAbajo": 7,
+     "hitArriba": 72,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 36
+    },
+    {
+     "nombre": "attack2",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 62,
+     "hitAbajo": 7,
+     "hitArriba": 56,
+     "activoDesde": 4,
+     "activoHasta": 4,
+     "alcance": 36
+    },
+    {
+     "nombre": "attack3",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 56,
+     "hitAbajo": 7,
+     "hitArriba": 64,
+     "activoDesde": 4,
+     "activoHasta": 4,
+     "alcance": 30
+    },
+    {
+     "nombre": "dead",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 50,
+     "hitAbajo": 7,
+     "hitArriba": 38,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": 24
+    },
+    {
+     "nombre": "hurt",
+     "n": 3,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 7,
+     "hitArriba": 66,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 4
+    },
+    {
+     "nombre": "idle",
+     "n": 4,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 7,
+     "hitArriba": 64,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 7,
+     "hitArriba": 70,
+     "activoDesde": 0,
+     "activoHasta": 5,
+     "alcance": 10
+    },
+    {
+     "nombre": "run",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 7,
+     "hitArriba": 60,
+     "activoDesde": 0,
+     "activoHasta": 5,
+     "alcance": 12
+    },
+    {
+     "nombre": "walk",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 7,
+     "hitArriba": 68,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    }
+   ]
+  },
+  {
+   "id": "Ladron",
+   "escala": 2,
+   "alto": 96,
+   "ancho": 102,
+   "cuerpoIzq": -18,
+   "cuerpoDer": 19,
+   "cuerpoAlto": 66,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 41,
+     "hitAbajo": 7,
+     "hitArriba": 64,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 22
+    },
+    {
+     "nombre": "attack2",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 49,
+     "hitAbajo": 7,
+     "hitArriba": 60,
+     "activoDesde": 4,
+     "activoHasta": 4,
+     "alcance": 30
+    },
+    {
+     "nombre": "attack3",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 43,
+     "hitAbajo": 7,
+     "hitArriba": 68,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 24
+    },
+    {
+     "nombre": "dead",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 45,
+     "hitAbajo": 7,
+     "hitArriba": 48,
+     "activoDesde": 2,
+     "activoHasta": 5,
+     "alcance": 26
+    },
+    {
+     "nombre": "hurt",
+     "n": 3,
+     "hitIzq": 3,
+     "hitDer": 33,
+     "hitAbajo": 7,
+     "hitArriba": 66,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 2
+    },
+    {
+     "nombre": "idle",
+     "n": 4,
+     "hitIzq": 3,
+     "hitDer": 33,
+     "hitAbajo": 7,
+     "hitArriba": 66,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 33,
+     "hitAbajo": 7,
+     "hitArriba": 75,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "run",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 37,
+     "hitAbajo": 7,
+     "hitArriba": 64,
+     "activoDesde": 1,
+     "activoHasta": 5,
+     "alcance": 18
+    },
+    {
+     "nombre": "walk",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 33,
+     "hitAbajo": 7,
+     "hitArriba": 70,
+     "activoDesde": 0,
+     "activoHasta": 5,
+     "alcance": 14
+    }
+   ]
+  },
+  {
+   "id": "Baron",
+   "escala": 2,
+   "alto": 96,
+   "ancho": 108,
+   "cuerpoIzq": -19,
+   "cuerpoDer": 20,
+   "cuerpoAlto": 72,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 8,
+     "hitArriba": 66,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 18
+    },
+    {
+     "nombre": "attack2",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 50,
+     "hitAbajo": 8,
+     "hitArriba": 62,
+     "activoDesde": 4,
+     "activoHasta": 4,
+     "alcance": 30
+    },
+    {
+     "nombre": "attack3",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 46,
+     "hitAbajo": 8,
+     "hitArriba": 72,
+     "activoDesde": 4,
+     "activoHasta": 4,
+     "alcance": 26
+    },
+    {
+     "nombre": "dead",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 52,
+     "hitAbajo": 8,
+     "hitArriba": 43,
+     "activoDesde": 4,
+     "activoHasta": 5,
+     "alcance": 32
+    },
+    {
+     "nombre": "hurt",
+     "n": 3,
+     "hitIzq": 4,
+     "hitDer": 34,
+     "hitAbajo": 8,
+     "hitArriba": 74,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 0
+    },
+    {
+     "nombre": "idle",
+     "n": 4,
+     "hitIzq": 4,
+     "hitDer": 34,
+     "hitAbajo": 8,
+     "hitArriba": 72,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 34,
+     "hitAbajo": 8,
+     "hitArriba": 64,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 14
+    },
+    {
+     "nombre": "run",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 36,
+     "hitAbajo": 8,
+     "hitArriba": 68,
+     "activoDesde": 2,
+     "activoHasta": 5,
+     "alcance": 16
+    },
+    {
+     "nombre": "walk",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 34,
+     "hitAbajo": 8,
+     "hitArriba": 72,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 6
+    }
+   ]
+  },
+  {
+   "id": "Kaito",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 106,
+   "cuerpoIzq": -14,
+   "cuerpoDer": 15,
+   "cuerpoAlto": 81,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 4,
+     "hitIzq": 3,
+     "hitDer": 35,
+     "hitAbajo": 9,
+     "hitArriba": 83,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 20
+    },
+    {
+     "nombre": "attack2",
+     "n": 3,
+     "hitIzq": 3,
+     "hitDer": 32,
+     "hitAbajo": 9,
+     "hitArriba": 82,
+     "activoDesde": 0,
+     "activoHasta": 2,
+     "alcance": 17
+    },
+    {
+     "nombre": "attack3",
+     "n": 4,
+     "hitIzq": 3,
+     "hitDer": 51,
+     "hitAbajo": 9,
+     "hitArriba": 70,
+     "activoDesde": 2,
+     "activoHasta": 2,
+     "alcance": 36
+    },
+    {
+     "nombre": "dead",
+     "n": 3,
+     "hitIzq": 3,
+     "hitDer": 47,
+     "hitAbajo": 9,
+     "hitArriba": 48,
+     "activoDesde": 2,
+     "activoHasta": 2,
+     "alcance": 32
+    },
+    {
+     "nombre": "hurt",
+     "n": 3,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 9,
+     "hitArriba": 70,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 2
+    },
+    {
+     "nombre": "idle",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 9,
+     "hitArriba": 82,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 10,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 9,
+     "hitArriba": 81,
+     "activoDesde": 7,
+     "activoHasta": 9,
+     "alcance": 11
+    },
+    {
+     "nombre": "run",
+     "n": 8,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 9,
+     "hitArriba": 75,
+     "activoDesde": 1,
+     "activoHasta": 7,
+     "alcance": 13
+    },
+    {
+     "nombre": "shield",
+     "n": 2,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 9,
+     "hitArriba": 76,
+     "activoDesde": 0,
+     "activoHasta": 1,
+     "alcance": 11
+    },
+    {
+     "nombre": "walk",
+     "n": 8,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 9,
+     "hitArriba": 83,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": -1
+    }
+   ]
+  },
+  {
+   "id": "Takeshi",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 132,
+   "cuerpoIzq": -22,
+   "cuerpoDer": 23,
+   "cuerpoAlto": 81,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 61,
+     "hitAbajo": 9,
+     "hitArriba": 74,
+     "activoDesde": 4,
+     "activoHasta": 4,
+     "alcance": 38
+    },
+    {
+     "nombre": "attack2",
+     "n": 4,
+     "hitIzq": 4,
+     "hitDer": 64,
+     "hitAbajo": 9,
+     "hitArriba": 73,
+     "activoDesde": 2,
+     "activoHasta": 2,
+     "alcance": 41
+    },
+    {
+     "nombre": "attack3",
+     "n": 3,
+     "hitIzq": 4,
+     "hitDer": 61,
+     "hitAbajo": 9,
+     "hitArriba": 75,
+     "activoDesde": 1,
+     "activoHasta": 2,
+     "alcance": 38
+    },
+    {
+     "nombre": "dead",
+     "n": 3,
+     "hitIzq": 4,
+     "hitDer": 40,
+     "hitAbajo": 9,
+     "hitArriba": 48,
+     "activoDesde": 2,
+     "activoHasta": 2,
+     "alcance": 17
+    },
+    {
+     "nombre": "hurt",
+     "n": 2,
+     "hitIzq": 4,
+     "hitDer": 37,
+     "hitAbajo": 9,
+     "hitArriba": 79,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 1
+    },
+    {
+     "nombre": "idle",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 37,
+     "hitAbajo": 9,
+     "hitArriba": 83,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 12,
+     "hitIzq": 4,
+     "hitDer": 37,
+     "hitAbajo": 9,
+     "hitArriba": 83,
+     "activoDesde": 4,
+     "activoHasta": 7,
+     "alcance": 3
+    },
+    {
+     "nombre": "run",
+     "n": 8,
+     "hitIzq": 4,
+     "hitDer": 37,
+     "hitAbajo": 9,
+     "hitArriba": 79,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": -15
+    },
+    {
+     "nombre": "shield",
+     "n": 2,
+     "hitIzq": 4,
+     "hitDer": 37,
+     "hitAbajo": 9,
+     "hitArriba": 77,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 12
+    },
+    {
+     "nombre": "walk",
+     "n": 8,
+     "hitIzq": 4,
+     "hitDer": 37,
+     "hitAbajo": 9,
+     "hitArriba": 83,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": -9
+    }
+   ]
+  },
+  {
+   "id": "Kage",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 110,
+   "cuerpoIzq": -17,
+   "cuerpoDer": 18,
+   "cuerpoAlto": 79,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 5,
+     "hitIzq": 3,
+     "hitDer": 50,
+     "hitAbajo": 9,
+     "hitArriba": 74,
+     "activoDesde": 3,
+     "activoHasta": 3,
+     "alcance": 32
+    },
+    {
+     "nombre": "attack2",
+     "n": 3,
+     "hitIzq": 3,
+     "hitDer": 49,
+     "hitAbajo": 9,
+     "hitArriba": 76,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 31
+    },
+    {
+     "nombre": "attack3",
+     "n": 4,
+     "hitIzq": 3,
+     "hitDer": 46,
+     "hitAbajo": 9,
+     "hitArriba": 77,
+     "activoDesde": 2,
+     "activoHasta": 2,
+     "alcance": 28
+    },
+    {
+     "nombre": "dead",
+     "n": 4,
+     "hitIzq": 3,
+     "hitDer": 51,
+     "hitAbajo": 9,
+     "hitArriba": 47,
+     "activoDesde": 3,
+     "activoHasta": 3,
+     "alcance": 33
+    },
+    {
+     "nombre": "hurt",
+     "n": 2,
+     "hitIzq": 3,
+     "hitDer": 32,
+     "hitAbajo": 9,
+     "hitArriba": 75,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": -5
+    },
+    {
+     "nombre": "idle",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 32,
+     "hitAbajo": 9,
+     "hitArriba": 79,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 12,
+     "hitIzq": 3,
+     "hitDer": 32,
+     "hitAbajo": 9,
+     "hitArriba": 78,
+     "activoDesde": 1,
+     "activoHasta": 3,
+     "alcance": 11
+    },
+    {
+     "nombre": "run",
+     "n": 8,
+     "hitIzq": 3,
+     "hitDer": 32,
+     "hitAbajo": 9,
+     "hitArriba": 74,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": -12
+    },
+    {
+     "nombre": "shield",
+     "n": 4,
+     "hitIzq": 3,
+     "hitDer": 39,
+     "hitAbajo": 9,
+     "hitArriba": 78,
+     "activoDesde": 0,
+     "activoHasta": 2,
+     "alcance": 21
+    },
+    {
+     "nombre": "walk",
+     "n": 8,
+     "hitIzq": 3,
+     "hitDer": 32,
+     "hitAbajo": 9,
+     "hitArriba": 81,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": -9
+    }
+   ]
+  },
+  {
+   "id": "Lucian",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 142,
+   "cuerpoIzq": -24,
+   "cuerpoDer": 24,
+   "cuerpoAlto": 76,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 5,
+     "hitIzq": 4,
+     "hitDer": 69,
+     "hitAbajo": 9,
+     "hitArriba": 70,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 45
+    },
+    {
+     "nombre": "attack2",
+     "n": 3,
+     "hitIzq": 4,
+     "hitDer": 52,
+     "hitAbajo": 9,
+     "hitArriba": 70,
+     "activoDesde": 0,
+     "activoHasta": 2,
+     "alcance": 28
+    },
+    {
+     "nombre": "attack3",
+     "n": 4,
+     "hitIzq": 4,
+     "hitDer": 59,
+     "hitAbajo": 9,
+     "hitArriba": 70,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 35
+    },
+    {
+     "nombre": "dead",
+     "n": 8,
+     "hitIzq": 4,
+     "hitDer": 45,
+     "hitAbajo": 9,
+     "hitArriba": 71,
+     "activoDesde": 0,
+     "activoHasta": 5,
+     "alcance": 21
+    },
+    {
+     "nombre": "hurt",
+     "n": 1,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 9,
+     "hitArriba": 76,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 0
+    },
+    {
+     "nombre": "idle",
+     "n": 5,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 9,
+     "hitArriba": 77,
+     "activoDesde": 1,
+     "activoHasta": 2,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 7,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 9,
+     "hitArriba": 87,
+     "activoDesde": 2,
+     "activoHasta": 5,
+     "alcance": 8
+    },
+    {
+     "nombre": "shield",
+     "n": 2,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 9,
+     "hitArriba": 73,
+     "activoDesde": 0,
+     "activoHasta": 1,
+     "alcance": 11
+    },
+    {
+     "nombre": "run",
+     "n": 8,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 9,
+     "hitArriba": 75,
+     "activoDesde": 1,
+     "activoHasta": 6,
+     "alcance": 6
+    },
+    {
+     "nombre": "walk",
+     "n": 8,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 9,
+     "hitArriba": 79,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": -4
+    }
+   ]
+  },
+  {
+   "id": "Carmilla",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 88,
+   "cuerpoIzq": -25,
+   "cuerpoDer": 26,
+   "cuerpoAlto": 70,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 71,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 1
+    },
+    {
+     "nombre": "attack2",
+     "n": 3,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 73,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": -8
+    },
+    {
+     "nombre": "attack3",
+     "n": 1,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 71,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 3
+    },
+    {
+     "nombre": "attack4",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 71,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": -7
+    },
+    {
+     "nombre": "dead",
+     "n": 8,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": -1
+    },
+    {
+     "nombre": "hurt",
+     "n": 2,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 0
+    },
+    {
+     "nombre": "idle",
+     "n": 5,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 72,
+     "activoDesde": 1,
+     "activoHasta": 2,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 80,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "run",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 75,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": -9
+    },
+    {
+     "nombre": "walk",
+     "n": 6,
+     "hitIzq": 5,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 74,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": -11
+    }
+   ]
+  },
+  {
+   "id": "Lilith",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 110,
+   "cuerpoIzq": -14,
+   "cuerpoDer": 15,
+   "cuerpoAlto": 70,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 5,
+     "hitIzq": 3,
+     "hitDer": 43,
+     "hitAbajo": 8,
+     "hitArriba": 66,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 28
+    },
+    {
+     "nombre": "attack2",
+     "n": 4,
+     "hitIzq": 3,
+     "hitDer": 40,
+     "hitAbajo": 8,
+     "hitArriba": 69,
+     "activoDesde": 2,
+     "activoHasta": 2,
+     "alcance": 25
+    },
+    {
+     "nombre": "attack3",
+     "n": 2,
+     "hitIzq": 3,
+     "hitDer": 33,
+     "hitAbajo": 8,
+     "hitArriba": 67,
+     "activoDesde": 0,
+     "activoHasta": 1,
+     "alcance": 18
+    },
+    {
+     "nombre": "attack4",
+     "n": 5,
+     "hitIzq": 3,
+     "hitDer": 49,
+     "hitAbajo": 8,
+     "hitArriba": 80,
+     "activoDesde": 4,
+     "activoHasta": 4,
+     "alcance": 34
+    },
+    {
+     "nombre": "dead",
+     "n": 10,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 2,
+     "activoHasta": 7,
+     "alcance": 11
+    },
+    {
+     "nombre": "hurt",
+     "n": 2,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 8,
+     "hitArriba": 69,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": -1
+    },
+    {
+     "nombre": "idle",
+     "n": 5,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 8,
+     "hitArriba": 72,
+     "activoDesde": 1,
+     "activoHasta": 2,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 8,
+     "hitArriba": 76,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": 8
+    },
+    {
+     "nombre": "run",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 8,
+     "hitArriba": 67,
+     "activoDesde": 2,
+     "activoHasta": 5,
+     "alcance": 9
+    },
+    {
+     "nombre": "walk",
+     "n": 6,
+     "hitIzq": 3,
+     "hitDer": 29,
+     "hitAbajo": 8,
+     "hitArriba": 71,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 4
+    }
+   ]
+  },
+  {
+   "id": "Vito",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 104,
+   "cuerpoIzq": -21,
+   "cuerpoDer": 22,
+   "cuerpoAlto": 70,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 3,
+     "hitIzq": 4,
+     "hitDer": 49,
+     "hitAbajo": 8,
+     "hitArriba": 68,
+     "activoDesde": 1,
+     "activoHasta": 1,
+     "alcance": 27
+    },
+    {
+     "nombre": "dead",
+     "n": 5,
+     "hitIzq": 4,
+     "hitDer": 38,
+     "hitAbajo": 8,
+     "hitArriba": 42,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 16
+    },
+    {
+     "nombre": "hurt",
+     "n": 5,
+     "hitIzq": 4,
+     "hitDer": 36,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 1,
+     "activoHasta": 2,
+     "alcance": 0
+    },
+    {
+     "nombre": "idle",
+     "n": 6,
+     "hitIzq": 4,
+     "hitDer": 36,
+     "hitAbajo": 8,
+     "hitArriba": 71,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 10,
+     "hitIzq": 4,
+     "hitDer": 36,
+     "hitAbajo": 8,
+     "hitArriba": 80,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": -1
+    },
+    {
+     "nombre": "recharge",
+     "n": 17,
+     "hitIzq": 4,
+     "hitDer": 36,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 5,
+     "activoHasta": 10,
+     "alcance": 2
+    },
+    {
+     "nombre": "run",
+     "n": 10,
+     "hitIzq": 4,
+     "hitDer": 36,
+     "hitAbajo": 8,
+     "hitArriba": 71,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": -10
+    },
+    {
+     "nombre": "shot",
+     "n": 4,
+     "hitIzq": 4,
+     "hitDer": 37,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 15
+    },
+    {
+     "nombre": "walk",
+     "n": 10,
+     "hitIzq": 4,
+     "hitDer": 36,
+     "hitAbajo": 8,
+     "hitArriba": 72,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": -7
+    }
+   ]
+  },
+  {
+   "id": "Bruno",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 122,
+   "cuerpoIzq": -14,
+   "cuerpoDer": 14,
+   "cuerpoAlto": 69,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 6,
+     "hitIzq": 2,
+     "hitDer": 39,
+     "hitAbajo": 8,
+     "hitArriba": 67,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 25
+    },
+    {
+     "nombre": "attack2",
+     "n": 4,
+     "hitIzq": 2,
+     "hitDer": 33,
+     "hitAbajo": 8,
+     "hitArriba": 68,
+     "activoDesde": 1,
+     "activoHasta": 2,
+     "alcance": 19
+    },
+    {
+     "nombre": "attack3",
+     "n": 6,
+     "hitIzq": 2,
+     "hitDer": 33,
+     "hitAbajo": 8,
+     "hitArriba": 75,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": 19
+    },
+    {
+     "nombre": "dead",
+     "n": 5,
+     "hitIzq": 2,
+     "hitDer": 59,
+     "hitAbajo": 8,
+     "hitArriba": 62,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": 45
+    },
+    {
+     "nombre": "hurt",
+     "n": 4,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 69,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 6
+    },
+    {
+     "nombre": "idle",
+     "n": 7,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 10,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 79,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": 5
+    },
+    {
+     "nombre": "run",
+     "n": 10,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 68,
+     "activoDesde": 1,
+     "activoHasta": 8,
+     "alcance": 6
+    },
+    {
+     "nombre": "walk",
+     "n": 10,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": 5
+    }
+   ]
+  },
+  {
+   "id": "Sal",
+   "escala": 1,
+   "alto": 128,
+   "ancho": 122,
+   "cuerpoIzq": -14,
+   "cuerpoDer": 14,
+   "cuerpoAlto": 69,
+   "tiras": [
+    {
+     "nombre": "attack1",
+     "n": 5,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 69,
+     "activoDesde": 2,
+     "activoHasta": 4,
+     "alcance": 7
+    },
+    {
+     "nombre": "dead",
+     "n": 5,
+     "hitIzq": 2,
+     "hitDer": 51,
+     "hitAbajo": 8,
+     "hitArriba": 42,
+     "activoDesde": 3,
+     "activoHasta": 4,
+     "alcance": 37
+    },
+    {
+     "nombre": "hurt",
+     "n": 4,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 69,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 6
+    },
+    {
+     "nombre": "idle",
+     "n": 7,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 70,
+     "activoDesde": 2,
+     "activoHasta": 3,
+     "alcance": 0
+    },
+    {
+     "nombre": "jump",
+     "n": 10,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 79,
+     "activoDesde": 3,
+     "activoHasta": 8,
+     "alcance": 9
+    },
+    {
+     "nombre": "recharge",
+     "n": 6,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 65,
+     "activoDesde": 0,
+     "activoHasta": 0,
+     "alcance": 7
+    },
+    {
+     "nombre": "run",
+     "n": 10,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 69,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": 5
+    },
+    {
+     "nombre": "shot",
+     "n": 12,
+     "hitIzq": 2,
+     "hitDer": 59,
+     "hitAbajo": 8,
+     "hitArriba": 65,
+     "activoDesde": 5,
+     "activoHasta": 11,
+     "alcance": 45
+    },
+    {
+     "nombre": "walk",
+     "n": 10,
+     "hitIzq": 2,
+     "hitDer": 28,
+     "hitAbajo": 8,
+     "hitArriba": 71,
+     "activoDesde": 3,
+     "activoHasta": 5,
+     "alcance": 5
+    }
+   ]
+  }
+ ]
+}

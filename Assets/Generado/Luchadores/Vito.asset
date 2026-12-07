@@ -1,0 +1,209 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd623f5c8df54941ab678f887ed4ed3, type: 3}
+  m_Name: Vito
+  m_EditorClassIdentifier: Assembly-CSharp::DatosLuchador
+  id: Vito
+  nombre: Vito
+  titulo: El Pistolero
+  mundo: La Ciudad de la Niebla
+  historia: "El jefe de la banda de la ciudad. Nunca pelea limpio y siempre guarda una bala de sobra. Para \xE9l, el torneo es solo otro negocio."
+  retrato: {fileID: 21300000, guid: 413a0270a4dd5ca458fa6aa2138b8344, type: 3}
+  animaciones:
+  - nombre: attack1
+    cuadros:
+    - {fileID: 21300000, guid: 2d376fc92fc3a574a86004f11b808efc, type: 3}
+    - {fileID: 21300000, guid: 8003542393f19a541998c4354d886d49, type: 3}
+    - {fileID: 21300000, guid: a8d4ce3e44fb7eb47b3bef98ec9f366f, type: 3}
+  - nombre: dead
+    cuadros:
+    - {fileID: 21300000, guid: 1dc4b387a5595f449a2bfad9e9f02aba, type: 3}
+    - {fileID: 21300000, guid: 4e25880c21643644f9b86f12615b6276, type: 3}
+    - {fileID: 21300000, guid: 1588a34397c2d97478e2f403695028fc, type: 3}
+    - {fileID: 21300000, guid: c10687302ded9324f97ba217c3af6983, type: 3}
+    - {fileID: 21300000, guid: 2542325210223b34bb95af827022daae, type: 3}
+  - nombre: hurt
+    cuadros:
+    - {fileID: 21300000, guid: feea60b4e559a514ea87c3be1aaa86a6, type: 3}
+    - {fileID: 21300000, guid: 9fa8d8c7f0e249242836febb1c231c41, type: 3}
+    - {fileID: 21300000, guid: 5a2be48631d53f240b64ed1615867eb5, type: 3}
+    - {fileID: 21300000, guid: eb215ed075754644a84f384cd49ffe67, type: 3}
+    - {fileID: 21300000, guid: 3706fc535d426de4897d2c79948400ed, type: 3}
+  - nombre: idle
+    cuadros:
+    - {fileID: 21300000, guid: e2e9a289a973241479fd665d67dc85e1, type: 3}
+    - {fileID: 21300000, guid: 6a7578e9538eb0f46b8006ef81cfacd4, type: 3}
+    - {fileID: 21300000, guid: 2967bb948b0728848ba64b020d17b46d, type: 3}
+    - {fileID: 21300000, guid: ede8fbc3b7c4ed548b7ba41ea20bda58, type: 3}
+    - {fileID: 21300000, guid: 9fd45651d1ecf4b469a3c26010ab4fb4, type: 3}
+    - {fileID: 21300000, guid: 284db18694b8e154bb7c70044433167d, type: 3}
+  - nombre: jump
+    cuadros:
+    - {fileID: 21300000, guid: 0b908c94280c91648ad49b3da689539b, type: 3}
+    - {fileID: 21300000, guid: 40b51fe194fe08f42956e3526a170cd1, type: 3}
+    - {fileID: 21300000, guid: 57492c1a4c3ab7143a6ae0571a48833e, type: 3}
+    - {fileID: 21300000, guid: dced0c9c0c82a6a478d1bf23c2e8aebb, type: 3}
+    - {fileID: 21300000, guid: e8fd88f3f4034f54683c806357cf4727, type: 3}
+    - {fileID: 21300000, guid: 666534baab5ab32489d12269b5878c4e, type: 3}
+    - {fileID: 21300000, guid: 2f3618c38cd58a04ab420619a7341c34, type: 3}
+    - {fileID: 21300000, guid: c018fbf613737e44eb5e59a9e0047917, type: 3}
+    - {fileID: 21300000, guid: dd4e10628cbd57f40a555b494ac6f4ac, type: 3}
+    - {fileID: 21300000, guid: 77e592a61993c414c8ca25a90b764a6c, type: 3}
+  - nombre: recharge
+    cuadros:
+    - {fileID: 21300000, guid: 6cb231738e0d3724da9a4041cec237bc, type: 3}
+    - {fileID: 21300000, guid: 1bc422060bb0d5144813da1811c8b139, type: 3}
+    - {fileID: 21300000, guid: 0bb145e8f8e5fb84ca295c897611da19, type: 3}
+    - {fileID: 21300000, guid: 6fb7aadb57bf75349bd4328f4f5fa325, type: 3}
+    - {fileID: 21300000, guid: be867631b262b0d4d8a6713efc5fd0bc, type: 3}
+    - {fileID: 21300000, guid: 1eb40f0ea63ba8849ba4dc8de0c7261b, type: 3}
+    - {fileID: 21300000, guid: 56a94fcb8cd43b949ba94940aeb6adaf, type: 3}
+    - {fileID: 21300000, guid: 213affc5b9fc5e242990ed556a3596d8, type: 3}
+    - {fileID: 21300000, guid: b4f51599e4a34bf4393c2891a2e9d99c, type: 3}
+    - {fileID: 21300000, guid: b18fe219a62743442810e0e172c57552, type: 3}
+    - {fileID: 21300000, guid: 2a566efd1684d3140aa0bdfc12ab9d5e, type: 3}
+    - {fileID: 21300000, guid: 3940f27b2c02da348b272d07e55f9e5d, type: 3}
+    - {fileID: 21300000, guid: 9ac444d96d5b46a46967d092b1b65689, type: 3}
+    - {fileID: 21300000, guid: 716f8bcd8ab92434398f9e46b8a89ed6, type: 3}
+    - {fileID: 21300000, guid: 3246ddaf1aaf96548978a8fd09f308c3, type: 3}
+    - {fileID: 21300000, guid: dc043c507f67460429361c6de2553ed6, type: 3}
+    - {fileID: 21300000, guid: efb4504668b92ef4d9dc133afb3a32d2, type: 3}
+  - nombre: run
+    cuadros:
+    - {fileID: 21300000, guid: 09743bfa13be38745957a7a7f599c292, type: 3}
+    - {fileID: 21300000, guid: 636ff2947a08fba42bb8c6890213d096, type: 3}
+    - {fileID: 21300000, guid: 5e767a17e1810b841b2501fa0d7fce4b, type: 3}
+    - {fileID: 21300000, guid: 651ef01a043cb2640966395997b51e48, type: 3}
+    - {fileID: 21300000, guid: ce700ebfb8329e34fb08a415c98d74c7, type: 3}
+    - {fileID: 21300000, guid: f34c723f844bf2c47865b51dd306e143, type: 3}
+    - {fileID: 21300000, guid: 35771b7c1c51d6a44934c2996f540ac3, type: 3}
+    - {fileID: 21300000, guid: 8fe12b14bb8a3d04ea49d34ec06260c1, type: 3}
+    - {fileID: 21300000, guid: ed1919f019a111c42be4213ec2a77928, type: 3}
+    - {fileID: 21300000, guid: 07586216900a9a74abcf8c4f57e73dcb, type: 3}
+  - nombre: shot
+    cuadros:
+    - {fileID: 21300000, guid: e1354e67cb69b9f46b3c26d0c06f4d95, type: 3}
+    - {fileID: 21300000, guid: 5f4f5527c8b7ff44c9c108e859ff44e4, type: 3}
+    - {fileID: 21300000, guid: 0a4a0bae48f8ad94c938b97d6620cf2d, type: 3}
+    - {fileID: 21300000, guid: 5e73293a836d57f4794e1589228a781c, type: 3}
+  - nombre: walk
+    cuadros:
+    - {fileID: 21300000, guid: d4ffc8b93fc1fd241a99a03a79989663, type: 3}
+    - {fileID: 21300000, guid: d1d1f8e9acd5a124a8cf7902d301e6bb, type: 3}
+    - {fileID: 21300000, guid: 2abd048c7541e164da9ed639388659d5, type: 3}
+    - {fileID: 21300000, guid: 3a67c254f2449eb41946985340a92c59, type: 3}
+    - {fileID: 21300000, guid: 8230094ae7785ad4e99de67c53e80a37, type: 3}
+    - {fileID: 21300000, guid: 3c1c47b454845e247896740754eaadbc, type: 3}
+    - {fileID: 21300000, guid: 7087ec6b9a72b46418261ce10a1818a8, type: 3}
+    - {fileID: 21300000, guid: ac432e1843caca9439525d800eb5f13f, type: 3}
+    - {fileID: 21300000, guid: 9651f73d9f374cb40a5a8842eadd7e66, type: 3}
+    - {fileID: 21300000, guid: e8d1d71e00b1a1a4cae436c36c181937, type: 3}
+  cuerpo: {x: 0.671875, y: 1.3854166}
+  peso: 98
+  velocidad: 5.8
+  velocidadAire: 4.9300003
+  salto: 12.4
+  gravedad: 32.84
+  caidaMax: 12.44
+  jab:
+    anim: attack1
+    duracion: 0.28
+    activoDesde: 1
+    activoHasta: 1
+    cajaCentro: {x: 0.5520834, y: 0.7916666}
+    cajaTamano: {x: 1.0500001, y: 1.3124999}
+    dano: 3
+    baseKb: 3
+    crecimiento: 0.03
+    angulo: 35
+    sonido: sfx_golpe_debil
+  lateral:
+    anim: attack1
+    duracion: 0.38
+    activoDesde: 1
+    activoHasta: 1
+    cajaCentro: {x: 0.5520834, y: 0.7916666}
+    cajaTamano: {x: 1.0500001, y: 1.3124999}
+    dano: 7
+    baseKb: 5
+    crecimiento: 0.09
+    angulo: 38
+    sonido: sfx_golpe_medio
+  arriba:
+    anim: attack1
+    duracion: 0.42
+    activoDesde: 1
+    activoHasta: 1
+    cajaCentro: {x: 0.05, y: 1.3854167}
+    cajaTamano: {x: 1.7833333, y: 1.09375}
+    dano: 8
+    baseKb: 5.5
+    crecimiento: 0.09
+    angulo: 85
+    sonido: sfx_golpe_medio
+  aereo:
+    anim: attack1
+    duracion: 0.4
+    activoDesde: 1
+    activoHasta: 1
+    cajaCentro: {x: 0.5520834, y: 0.8020834}
+    cajaTamano: {x: 1.078125, y: 1.2395834}
+    dano: 8
+    baseKb: 5
+    crecimiento: 0.085
+    angulo: 45
+    sonido: sfx_golpe_medio
+  smash:
+    anim: attack1
+    duracion: 0.55
+    activoDesde: 1
+    activoHasta: 1
+    cajaCentro: {x: 0.5520834, y: 0.7916666}
+    cajaTamano: {x: 1.0500001, y: 1.3124999}
+    dano: 15
+    baseKb: 8
+    crecimiento: 0.19
+    angulo: 40
+    sonido: sfx_golpe_fuerte
+  especial:
+    anim: shot
+    duracion: 0.4
+    activoDesde: 2
+    activoHasta: 3
+    cajaCentro: {x: 0.4270833, y: 0.8125}
+    cajaTamano: {x: 0.77, y: 1.3562499}
+    dano: 5
+    baseKb: 3
+    crecimiento: 0.03
+    angulo: 15
+    sonido: sfx_golpe_debil
+  recuperacion:
+    anim: jump
+    duracion: 0.45
+    activoDesde: 1
+    activoHasta: 5
+    cajaCentro: {x: 0, y: 0.87500006}
+    cajaTamano: {x: 1.8124999, y: 1.7500001}
+    dano: 6
+    baseKb: 5
+    crecimiento: 0.06
+    angulo: 80
+    sonido: sfx_golpe_medio
+  tipoEspecial: 1
+  sonidoEspecial: sfx_disparo
+  proyectil:
+  - {fileID: 21300000, guid: 52df53c1ba379d74abb3ad2a7f3aaea3, type: 3}
+  proyectilVelocidad: 18
+  proyectilVida: 0.8
+  proyectilEscala: 1.4
+  proyectilRafaga: 1
+  proyectilCaja: {x: 0.45, y: 0.25}

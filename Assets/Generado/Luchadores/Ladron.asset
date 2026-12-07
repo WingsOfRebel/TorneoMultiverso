@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd623f5c8df54941ab678f887ed4ed3, type: 3}
+  m_Name: Ladron
+  m_EditorClassIdentifier: Assembly-CSharp::DatosLuchador
+  id: Ladron
+  nombre: "Ladr\xF3n de Tumbas"
+  titulo: El Saqueador Veloz
+  mundo: Minas abandonadas (juego de plataformas, Semana 6)
+  historia: "Vive de lo que encuentra bajo tierra. Escuch\xF3 que el campe\xF3n del torneo se lleva un tesoro de otro mundo, y nadie corre m\xE1s r\xE1pido que \xE9l cuando hay oro de por medio."
+  retrato: {fileID: 21300000, guid: d1dcda0561c755044a844712edd43e1e, type: 3}
+  animaciones:
+  - nombre: attack1
+    cuadros:
+    - {fileID: 21300000, guid: 7bf1dad56f7964245a6f35dd74707be1, type: 3}
+    - {fileID: 21300000, guid: 0fbc1ca5299f38c46b581d374b67ecb6, type: 3}
+    - {fileID: 21300000, guid: 99182dc5f6f2d254d9f1ad15fbc56505, type: 3}
+    - {fileID: 21300000, guid: 6da6bc2712abe54438753bc5a3ba8710, type: 3}
+    - {fileID: 21300000, guid: fd45b11759e23aa47aa0c7645ff10146, type: 3}
+    - {fileID: 21300000, guid: ac5ba91c46c6f524bbc2392d4eb32d16, type: 3}
+  - nombre: attack2
+    cuadros:
+    - {fileID: 21300000, guid: 163a3828674c5394fb31ccce7b4f891e, type: 3}
+    - {fileID: 21300000, guid: 8d658fc7f6d420843afb352405a29d0d, type: 3}
+    - {fileID: 21300000, guid: 16dda14d07d020d48a35edb263eb0a51, type: 3}
+    - {fileID: 21300000, guid: 5c5cfdeb2ef7de245a5028d3593eebe1, type: 3}
+    - {fileID: 21300000, guid: 0247f812539fe7342974f7929a5acde3, type: 3}
+    - {fileID: 21300000, guid: 5ef53a315a703a145b727bd3cb920c8b, type: 3}
+  - nombre: attack3
+    cuadros:
+    - {fileID: 21300000, guid: a441a1f21f0271147a12acb7c8f31a78, type: 3}
+    - {fileID: 21300000, guid: d19a26366b3db804090a440bdd3b91c7, type: 3}
+    - {fileID: 21300000, guid: b0b260a4838073a4a8b7dca59a7161aa, type: 3}
+    - {fileID: 21300000, guid: 8168e37b04022c949b77e3bf217563a8, type: 3}
+    - {fileID: 21300000, guid: a36a71d9868889c4299e5b024e8e6875, type: 3}
+    - {fileID: 21300000, guid: 56fc5c7ee98ebed47a7a6474ef6c426b, type: 3}
+  - nombre: dead
+    cuadros:
+    - {fileID: 21300000, guid: edb4718380596444f85002acd97309af, type: 3}
+    - {fileID: 21300000, guid: d2576e7be27e56040a31462d9c7d2478, type: 3}
+    - {fileID: 21300000, guid: e5abe1d34a2bade42b503514f2e97c21, type: 3}
+    - {fileID: 21300000, guid: f7fe0f7d305160141ae614ffed37bcaa, type: 3}
+    - {fileID: 21300000, guid: a10645af002022549baa45a2f7ba29d9, type: 3}
+    - {fileID: 21300000, guid: 324de89b81860ff42bfa02e6d61d77f5, type: 3}
+  - nombre: hurt
+    cuadros:
+    - {fileID: 21300000, guid: 641a3d8a7fdd5c34891af79807294ecb, type: 3}
+    - {fileID: 21300000, guid: 30a3ec31a810eca468c41fadda168da8, type: 3}
+    - {fileID: 21300000, guid: c706d237064bf40489775100a56fcb80, type: 3}
+  - nombre: idle
+    cuadros:
+    - {fileID: 21300000, guid: 4bdf09979818e3b46bdc7ac77dbe80a2, type: 3}
+    - {fileID: 21300000, guid: 811d6b78400a4b44188d997350920a1e, type: 3}
+    - {fileID: 21300000, guid: 7de5d9ce19c7eba4e88ce79d927c3304, type: 3}
+    - {fileID: 21300000, guid: b43ac3d57d8a7ea4981f967eb4b4191d, type: 3}
+  - nombre: jump
+    cuadros:
+    - {fileID: 21300000, guid: c1b0404d1a5aa604ab71ffaaf66b4339, type: 3}
+    - {fileID: 21300000, guid: aace14a605ec6934085e72f6c6708d9e, type: 3}
+    - {fileID: 21300000, guid: 0df7468a0386fa34eab6b6d8832f5c3e, type: 3}
+    - {fileID: 21300000, guid: 9aeffc89bc705814c8b1a729ad747890, type: 3}
+    - {fileID: 21300000, guid: 5f0915537a187ba46b1f6dcd7c0228be, type: 3}
+    - {fileID: 21300000, guid: 33ebc88ac1b4fa54ea06945b72ee7686, type: 3}
+  - nombre: run
+    cuadros:
+    - {fileID: 21300000, guid: a5ab4b731fff4954fba4178eac9fb1db, type: 3}
+    - {fileID: 21300000, guid: a59b6a25fd9112249b21f09fb3bbb75a, type: 3}
+    - {fileID: 21300000, guid: 94de5c73513f2da45bf63ae0253cbdcf, type: 3}
+    - {fileID: 21300000, guid: 6115a0a3d6652fd4aabb250568052053, type: 3}
+    - {fileID: 21300000, guid: 36c0eea4aff10fd4cabeacdf5327ef44, type: 3}
+    - {fileID: 21300000, guid: 7d3c9b37f9c80f24c99be04c699b5acf, type: 3}
+  - nombre: walk
+    cuadros:
+    - {fileID: 21300000, guid: 3066c4448c76f644d892b902f00f2fc4, type: 3}
+    - {fileID: 21300000, guid: cec6a98aec3f03741aecf18d442c8cf3, type: 3}
+    - {fileID: 21300000, guid: c316b9d7c8280364fbed23b209ab47e1, type: 3}
+    - {fileID: 21300000, guid: d36a1724a43e0374e86037f2ccb472d0, type: 3}
+    - {fileID: 21300000, guid: 6c6c7288f55c488488e6fed55971b27d, type: 3}
+    - {fileID: 21300000, guid: 5c97e2ed4b9610741b50d92e1d9369b8, type: 3}
+  cuerpo: {x: 0.578125, y: 1.30625}
+  peso: 85
+  velocidad: 6.8
+  velocidadAire: 5.78
+  salto: 13.2
+  gravedad: 31.8
+  caidaMax: 12.05
+  jab:
+    anim: attack1
+    duracion: 0.28
+    activoDesde: 3
+    activoHasta: 4
+    cajaCentro: {x: 0.45833334, y: 0.7395834}
+    cajaTamano: {x: 0.8866667, y: 1.246875}
+    dano: 2.76
+    baseKb: 2.76
+    crecimiento: 0.03
+    angulo: 35
+    sonido: sfx_golpe_debil
+  lateral:
+    anim: attack2
+    duracion: 0.38
+    activoDesde: 4
+    activoHasta: 4
+    cajaCentro: {x: 0.5416667, y: 0.6979167}
+    cajaTamano: {x: 1.0733334, y: 1.159375}
+    dano: 6.44
+    baseKb: 4.6
+    crecimiento: 0.09
+    angulo: 38
+    sonido: sfx_golpe_medio
+  arriba:
+    anim: attack3
+    duracion: 0.42
+    activoDesde: 3
+    activoHasta: 4
+    cajaCentro: {x: 0.05, y: 1.30625}
+    cajaTamano: {x: 1.5833334, y: 1.03125}
+    dano: 7.36
+    baseKb: 5.06
+    crecimiento: 0.09
+    angulo: 85
+    sonido: sfx_golpe_medio
+  aereo:
+    anim: attack1
+    duracion: 0.4
+    activoDesde: 3
+    activoHasta: 4
+    cajaCentro: {x: 0.45833334, y: 0.75625}
+    cajaTamano: {x: 0.91041666, y: 1.16875}
+    dano: 7.36
+    baseKb: 4.6
+    crecimiento: 0.085
+    angulo: 45
+    sonido: sfx_golpe_medio
+  smash:
+    anim: attack2
+    duracion: 0.55
+    activoDesde: 4
+    activoHasta: 4
+    cajaCentro: {x: 0.5416667, y: 0.6979167}
+    cajaTamano: {x: 1.0733334, y: 1.159375}
+    dano: 13.8
+    baseKb: 7.36
+    crecimiento: 0.19
+    angulo: 40
+    sonido: sfx_golpe_fuerte
+  especial:
+    anim: attack3
+    duracion: 0.5
+    activoDesde: 1
+    activoHasta: 4
+    cajaCentro: {x: 0.47916666, y: 0.78125}
+    cajaTamano: {x: 0.93333334, y: 1.3343749}
+    dano: 9.2
+    baseKb: 5.98
+    crecimiento: 0.11
+    angulo: 35
+    sonido: sfx_golpe_medio
+  recuperacion:
+    anim: jump
+    duracion: 0.45
+    activoDesde: 1
+    activoHasta: 3
+    cajaCentro: {x: 0, y: 0.82500005}
+    cajaTamano: {x: 1.5875, y: 1.6500001}
+    dano: 5.52
+    baseKb: 4.6
+    crecimiento: 0.06
+    angulo: 80
+    sonido: sfx_golpe_medio
+  tipoEspecial: 0
+  sonidoEspecial: sfx_embestida
+  proyectil: []
+  proyectilVelocidad: 14
+  proyectilVida: 0.9
+  proyectilEscala: 1
+  proyectilRafaga: 1
+  proyectilCaja: {x: 0.4, y: 0.3}

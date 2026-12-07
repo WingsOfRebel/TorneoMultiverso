@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd623f5c8df54941ab678f887ed4ed3, type: 3}
+  m_Name: Takeshi
+  m_EditorClassIdentifier: Assembly-CSharp::DatosLuchador
+  id: Takeshi
+  nombre: Takeshi
+  titulo: La Espada Silenciosa
+  mundo: "Aldea de la Monta\xF1a"
+  historia: "Guardi\xE1n de un templo que jur\xF3 proteger una espada legendaria. Cree que el torneo es la prueba final de su honor y no piensa perder."
+  retrato: {fileID: 21300000, guid: 788e4302763174d438ae524d870c8553, type: 3}
+  animaciones:
+  - nombre: attack1
+    cuadros:
+    - {fileID: 21300000, guid: 2e95eed1203fb544f910cd7eb8e98f4e, type: 3}
+    - {fileID: 21300000, guid: fd6e50c7491717242b847cb5cdf0af48, type: 3}
+    - {fileID: 21300000, guid: 5752271d67c4d094b9fb839649fa406a, type: 3}
+    - {fileID: 21300000, guid: e3a1103181544aa47a2977e7df5c331a, type: 3}
+    - {fileID: 21300000, guid: 1555f6a1505e5da4a9eabcbb55666130, type: 3}
+    - {fileID: 21300000, guid: f8ee8afe570553e40b5a71fa3cef2aab, type: 3}
+  - nombre: attack2
+    cuadros:
+    - {fileID: 21300000, guid: a2d138592540cfc438edc6df45df1226, type: 3}
+    - {fileID: 21300000, guid: ce8579898925cd945813a2c98c22ca55, type: 3}
+    - {fileID: 21300000, guid: 86b29893a1e63644a982990bc05e4485, type: 3}
+    - {fileID: 21300000, guid: d55f69b8e6a81864f8c94c7e3218c8bd, type: 3}
+  - nombre: attack3
+    cuadros:
+    - {fileID: 21300000, guid: d9db08390870b1544a3c3779953045d7, type: 3}
+    - {fileID: 21300000, guid: b6274c420ec4a4e4e8d90f767a5d740d, type: 3}
+    - {fileID: 21300000, guid: 9bd593b7f34cf6142a73f15688ae7f75, type: 3}
+  - nombre: dead
+    cuadros:
+    - {fileID: 21300000, guid: 285e793aa2cd26043a0c79f801a621ba, type: 3}
+    - {fileID: 21300000, guid: b97ac548de6c7934b9f35b9f7b157095, type: 3}
+    - {fileID: 21300000, guid: 8e3d55667f0a1534888a1bdba17fcdbd, type: 3}
+  - nombre: hurt
+    cuadros:
+    - {fileID: 21300000, guid: 5d60f4ece21349948a342567229e2aa2, type: 3}
+    - {fileID: 21300000, guid: 7d18d08bd8c8b614d913faa55c5454fc, type: 3}
+  - nombre: idle
+    cuadros:
+    - {fileID: 21300000, guid: 776e42b11e80728429d9ee8fff3af245, type: 3}
+    - {fileID: 21300000, guid: ba3ee4bf53423e44db2cf011fc6932ed, type: 3}
+    - {fileID: 21300000, guid: 482a30f9cd170bd48aaf494501bd294d, type: 3}
+    - {fileID: 21300000, guid: 5dc86910dd345f94ea422f67581e6384, type: 3}
+    - {fileID: 21300000, guid: 932fa1520d056424cb50a927374a04c6, type: 3}
+    - {fileID: 21300000, guid: d153ab90a824cfd4d8e2dfd936a41ca7, type: 3}
+  - nombre: jump
+    cuadros:
+    - {fileID: 21300000, guid: 0bc7eeb04167eb3409e6b6ca10385a18, type: 3}
+    - {fileID: 21300000, guid: 08146645d2ba5844399353f82a768972, type: 3}
+    - {fileID: 21300000, guid: fe2e6599867ebdc4eac72cad1ce0a514, type: 3}
+    - {fileID: 21300000, guid: 86e3efeeadf3344468e78312e224ca7b, type: 3}
+    - {fileID: 21300000, guid: 232bc16a875e5d549aefd57ccc62db42, type: 3}
+    - {fileID: 21300000, guid: 0865a3585d16b314b9631357ace8f696, type: 3}
+    - {fileID: 21300000, guid: de19fc649d2429643981f9c67979e39e, type: 3}
+    - {fileID: 21300000, guid: fc7ae3a7f3cf7e94fb74cd8641c70f5d, type: 3}
+    - {fileID: 21300000, guid: 1419a79a664c98145b719f675706db6f, type: 3}
+    - {fileID: 21300000, guid: 21a437574de4a274ab12bc288e53702b, type: 3}
+    - {fileID: 21300000, guid: 034b2299471d0e7479a4df2c3d91bc84, type: 3}
+    - {fileID: 21300000, guid: 737ac2a28b5f57c42a63feeef9e526b5, type: 3}
+  - nombre: run
+    cuadros:
+    - {fileID: 21300000, guid: 9cd919b9fdc3e17418bb3ddf743be01d, type: 3}
+    - {fileID: 21300000, guid: 993d5fe5c3f00634fbc3bc6222fafde0, type: 3}
+    - {fileID: 21300000, guid: 12151ab22b9c55e469381fab250a427d, type: 3}
+    - {fileID: 21300000, guid: 5dcd43a88ec83364f9d37244bc0c0716, type: 3}
+    - {fileID: 21300000, guid: 6e474040c34c4244f9d417bab863f9ae, type: 3}
+    - {fileID: 21300000, guid: 1670996ab8faeb843b563700b13f05b9, type: 3}
+    - {fileID: 21300000, guid: 65676f559e586b24ea7f5b207ce038c7, type: 3}
+    - {fileID: 21300000, guid: acf0ad079fc3dcc4a8676ee4e6f6a49b, type: 3}
+  - nombre: shield
+    cuadros:
+    - {fileID: 21300000, guid: 7881c8ea4ce31f94bbc9974bde8b657d, type: 3}
+    - {fileID: 21300000, guid: f8b8bba41cc2445429ce66034b1bee2a, type: 3}
+  - nombre: walk
+    cuadros:
+    - {fileID: 21300000, guid: 55caa84d797196a4d9931eea006b4f5e, type: 3}
+    - {fileID: 21300000, guid: febb838272341aa41878e3447d59372a, type: 3}
+    - {fileID: 21300000, guid: 9fabcc0872ba7824e9da794daa965293, type: 3}
+    - {fileID: 21300000, guid: 1834911efb0293d499f6f5c305810a0f, type: 3}
+    - {fileID: 21300000, guid: ef005f90ccfa7944f84bedfadfaf8325, type: 3}
+    - {fileID: 21300000, guid: 84cbd611b3845f84da2c739675972026, type: 3}
+    - {fileID: 21300000, guid: d8fc537b1404e2143b1e20ba4ae4fe4d, type: 3}
+    - {fileID: 21300000, guid: 708a74d35375b3d43b9684bcca6a9df6, type: 3}
+  cuerpo: {x: 0.703125, y: 1.603125}
+  peso: 105
+  velocidad: 5.6
+  velocidadAire: 4.76
+  salto: 12.5
+  gravedad: 33.4
+  caidaMax: 12.65
+  jab:
+    anim: attack3
+    duracion: 0.28
+    activoDesde: 1
+    activoHasta: 2
+    cajaCentro: {x: 0.6770834, y: 0.875}
+    cajaTamano: {x: 1.33, y: 1.4437499}
+    dano: 3.1799998
+    baseKb: 3.1799998
+    crecimiento: 0.03
+    angulo: 35
+    sonido: sfx_golpe_debil
+  lateral:
+    anim: attack1
+    duracion: 0.38
+    activoDesde: 4
+    activoHasta: 4
+    cajaCentro: {x: 0.6770834, y: 0.8645833}
+    cajaTamano: {x: 1.33, y: 1.4218749}
+    dano: 7.4199996
+    baseKb: 5.2999997
+    crecimiento: 0.09
+    angulo: 38
+    sonido: sfx_golpe_medio
+  arriba:
+    anim: attack2
+    duracion: 0.42
+    activoDesde: 2
+    activoHasta: 2
+    cajaCentro: {x: 0.05, y: 1.603125}
+    cajaTamano: {x: 1.85, y: 1.265625}
+    dano: 8.48
+    baseKb: 5.83
+    crecimiento: 0.09
+    angulo: 85
+    sonido: sfx_golpe_medio
+  aereo:
+    anim: attack3
+    duracion: 0.4
+    activoDesde: 1
+    activoHasta: 2
+    cajaCentro: {x: 0.6770834, y: 0.928125}
+    cajaTamano: {x: 1.365625, y: 1.434375}
+    dano: 8.48
+    baseKb: 5.2999997
+    crecimiento: 0.085
+    angulo: 45
+    sonido: sfx_golpe_medio
+  smash:
+    anim: attack2
+    duracion: 0.55
+    activoDesde: 2
+    activoHasta: 2
+    cajaCentro: {x: 0.7083334, y: 0.8541667}
+    cajaTamano: {x: 1.4000001, y: 1.4}
+    dano: 15.9
+    baseKb: 8.48
+    crecimiento: 0.19
+    angulo: 40
+    sonido: sfx_golpe_fuerte
+  especial:
+    anim: attack1
+    duracion: 0.5
+    activoDesde: 1
+    activoHasta: 4
+    cajaCentro: {x: 0.6770834, y: 0.8645833}
+    cajaTamano: {x: 1.33, y: 1.4218749}
+    dano: 10.599999
+    baseKb: 6.8899994
+    crecimiento: 0.11
+    angulo: 35
+    sonido: sfx_golpe_medio
+  recuperacion:
+    anim: jump
+    duracion: 0.45
+    activoDesde: 1
+    activoHasta: 6
+    cajaCentro: {x: 0, y: 1.0125}
+    cajaTamano: {x: 1.8874999, y: 2.025}
+    dano: 6.3599997
+    baseKb: 5.2999997
+    crecimiento: 0.06
+    angulo: 80
+    sonido: sfx_golpe_medio
+  tipoEspecial: 0
+  sonidoEspecial: sfx_embestida
+  proyectil: []
+  proyectilVelocidad: 14
+  proyectilVida: 0.9
+  proyectilEscala: 1
+  proyectilRafaga: 1
+  proyectilCaja: {x: 0.4, y: 0.3}
