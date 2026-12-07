@@ -492,6 +492,8 @@ public class MenuPrincipal : MonoBehaviour
             "TÉCNICAS\n\n" +
             "Mantén ataque: SMASH cargado\n" +
             "Arriba + especial: recuperación\n" +
+            "Abajo + especial: contraataque\n" +
+            "Corriendo + ataque: ataque en carrera\n" +
             "Escudo + lado: rodar\n" +
             "Abajo en plataforma: bajarla\n" +
             "Abajo en el aire: caída rápida";

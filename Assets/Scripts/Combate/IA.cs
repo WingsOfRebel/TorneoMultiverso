@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// Bot sencillo: persigue al rival más cercano, ataca de cerca, a veces carga un smash,
-// dispara si tiene proyectil, se cubre con el escudo y trata de volver al escenario si lo sacan.
+// Bot sencillo: persigue al rival más cercano, ataca de cerca, a veces carga un smash o ataca en carrera,
+// dispara si tiene proyectil, se cubre con el escudo o contraataca, y trata de volver al escenario si lo sacan.
 public class IA : MonoBehaviour
 {
     private Luchador m_Yo;
@@ -63,7 +63,15 @@ public class IA : MonoBehaviour
 
         // Cubrirse si el rival ataca de cerca
         if (Time.time < m_EscudoHasta) { m_C.deseoMover = Vector2.zero; m_C.deseoEscudo = true; return; }
-        if (m_Objetivo.Atacando && d2.magnitude < 1.8f && m_Yo.EnSuelo && Random.value < 0.25f)
+        float defensa = Random.value;
+        if (m_Objetivo.Atacando && d2.magnitude < 1.8f && m_Yo.estado == Luchador.Estado.Normal && defensa < 0.1f)
+        {
+            // Contraataque: abajo + especial
+            m_C.deseoMover = new Vector2(0f, -1f);
+            m_C.PulsarEspecial();
+            return;
+        }
+        if (m_Objetivo.Atacando && d2.magnitude < 1.8f && m_Yo.EnSuelo && defensa < 0.35f)
         {
             m_EscudoHasta = Time.time + Random.Range(0.25f, 0.45f);
             m_C.deseoMover = Vector2.zero;
@@ -82,6 +90,9 @@ public class IA : MonoBehaviour
                 m_C.deseoMover = new Vector2(lado * 0.4f, 0f);
                 m_C.PulsarEspecial();
             }
+            else if (m_Yo.EnSuelo && mover.x != 0f && Mathf.Abs(d2.x) < 3f && Mathf.Abs(d2.y) < 0.8f
+                     && Mathf.Abs(m_Yo.Velocidad.x) > m_Yo.datos.velocidad * 0.7f && Random.value < 0.3f)
+                m_C.PulsarAtaque(0.05f);   // ataque en carrera
             else if (d2.y > 1.4f && m_Yo.EnSuelo && Random.value < 0.35f) m_C.PulsarSalto(0.3f);
             else if (d2.y > 1.4f && !m_Yo.EnSuelo && m_Yo.saltosAire > 0 && Random.value < 0.2f) m_C.PulsarSalto(0.2f);
         }

@@ -285,6 +285,18 @@ public static class ConstruirTorneo
             d.arriba = CrearAtaque(j, def.arriba, 0.42f, 8f, 5.5f, 0.09f, 85f, "sfx_golpe_medio", f, "arriba");
             d.aereo = CrearAtaque(j, def.aereo, 0.4f, 8f, 5f, 0.085f, 45f, "sfx_golpe_medio", f, "aereo");
             d.smash = CrearAtaque(j, def.smash, 0.55f, 15f, 8f, 0.19f, 40f, "sfx_golpe_fuerte", f, "frente");
+
+            // Ataque en carrera: los cuadros del lateral, activo casi todo el deslizamiento, lanza hacia arriba
+            d.carrera = CrearAtaque(j, def.lateral, 0.45f, 9f, 6f, 0.08f, 62f, "sfx_golpe_medio", f, "frente");
+            int nCarrera = Tira(j, def.lateral).n;
+            d.carrera.activoDesde = Mathf.Min(1, nCarrera - 1);
+            d.carrera.activoHasta = nCarrera - 1;
+
+            // Golpe de vuelta del contraataque: los cuadros del smash, con una caja más grande
+            d.contra = CrearAtaque(j, def.smash, 0.42f, 10f, 7f, 0.13f, 38f, "sfx_golpe_fuerte", f, "frente");
+            d.contra.activoDesde = 0;
+            d.contra.activoHasta = Tira(j, def.smash).n - 1;
+            d.contra.cajaTamano *= 1.25f;
             d.tipoEspecial = def.tipo;
             d.sonidoEspecial = def.sonidoEsp;
             if (def.tipo == TipoEspecial.Embestida)

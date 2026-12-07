@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Un luchador en la pelea: movimiento, saltos, ataques, smash cargado, especial, recuperación,
-// escudo, rodar, recibir golpes (% de daño y empuje) y reaparecer.
+// Un luchador en la pelea: movimiento, saltos, ataques, smash cargado, ataque en carrera, especial,
+// recuperación, contraataque, escudo, rodar, recibir golpes (% de daño y empuje) y reaparecer.
 public class Luchador : MonoBehaviour
 {
-    public enum Estado { Normal, Preparando, Cargando, Atacando, Escudo, Rodando, Aturdido, Indefenso, EscudoRoto, Fuera, Reapareciendo }
+    public enum Estado { Normal, Preparando, Cargando, Atacando, Escudo, Rodando, Aturdido, Indefenso, EscudoRoto, Fuera, Reapareciendo, Contra }
 
     public DatosLuchador datos;
     public ControlJugador control;
@@ -27,8 +27,11 @@ public class Luchador : MonoBehaviour
     public bool Atacando => estado == Estado.Atacando || estado == Estado.Cargando || estado == Estado.Preparando;
     public bool Activo => estado != Estado.Fuera;
     public float Escudo01 => m_EscudoVida / EscudoMax;
+    // Ventana del contraataque en la que un golpe recibido se devuelve
+    public bool ContraActivo => estado == Estado.Contra && m_Tiempo >= ContraDesde && m_Tiempo <= ContraHasta;
 
     private const float EscudoMax = 50f;
+    private const float ContraDesde = 0.05f, ContraHasta = 0.42f, ContraFin = 0.75f;
     private Rigidbody2D m_Rb;
     private BoxCollider2D m_Col;
     private SpriteRenderer m_Sr, m_Escudo, m_PlataformaReaparicion;
@@ -39,9 +42,10 @@ public class Luchador : MonoBehaviour
     private Vector2 m_Vel, m_Empuje;
     private float m_Congelado, m_Aturdido, m_Invencible, m_EscudoVida = EscudoMax;
     private float m_Tiempo, m_Carga, m_Espera, m_RelojAbajo, m_RelojPlataforma, m_RelojRodar, m_RelojHumo, m_ProximoDisparo;
+    private float m_TiempoCorriendo, m_RelojPolvo;
     private Ataque m_Ataque;
     private float m_Mult = 1f;
-    private bool m_EsEspecial, m_EsRecuperacion, m_CaidaRapida, m_SaltoCortado, m_EmbestidaAire;
+    private bool m_EsEspecial, m_EsRecuperacion, m_EsCarrera, m_EsContra, m_CaidaRapida, m_SaltoCortado, m_EmbestidaAire;
     private int m_Disparos, m_DirRodar;
     private Vector2 m_DirPreparada;
     private Collider2D m_PlataformaBajo, m_PlataformaIgnorada;
@@ -163,6 +167,7 @@ public class Luchador : MonoBehaviour
             case Estado.Atacando: EstadoAtacando(mover, dt); break;
             case Estado.Escudo: EstadoEscudo(mover, dt); break;
             case Estado.Rodando: EstadoRodando(dt); break;
+            case Estado.Contra: EstadoContra(dt); break;
             case Estado.Aturdido:
                 m_Aturdido -= dt;
                 if (EnSuelo) m_Vel.x = Mathf.MoveTowards(m_Vel.x, 0, 20f * dt);
@@ -236,7 +241,7 @@ public class Luchador : MonoBehaviour
         bool fuerte = m_CaidaRapida || m_Vel.y < -6f;
         m_CaidaRapida = false;
         if (estado == Estado.Indefenso) estado = Estado.Normal;
-        if (estado == Estado.Atacando && !m_EsEspecial) estado = Estado.Normal;   // cancelar el aéreo al caer
+        if (estado == Estado.Atacando && !m_EsEspecial && !m_EsContra && !m_EsCarrera) estado = Estado.Normal;   // cancelar el aéreo al caer
         if (fuerte) { Efectos.Polvo(transform.position); Sonido.Efecto("sfx_aterrizar", 0.6f); }
     }
 
@@ -245,6 +250,10 @@ public class Luchador : MonoBehaviour
         if (Mathf.Abs(mover.x) > 0.3f) MirandoDerecha = mover.x > 0f;
         float objetivo = mover.x * (EnSuelo ? datos.velocidad : datos.velocidadAire);
         m_Vel.x = Mathf.MoveTowards(m_Vel.x, objetivo, (EnSuelo ? 70f : 35f) * dt);
+
+        // Cuánto tiempo lleva corriendo (para el ataque en carrera)
+        if (EnSuelo && Mathf.Abs(mover.x) > 0.5f && Mathf.Abs(m_Vel.x) > datos.velocidad * 0.7f) m_TiempoCorriendo += dt;
+        else m_TiempoCorriendo = 0f;
 
         // Bajar de una plataforma manteniendo abajo
         if (EnSuelo && m_PlataformaBajo != null && mover.y < -0.6f)
@@ -279,6 +288,7 @@ public class Luchador : MonoBehaviour
         else if (b_Especial)
         {
             if (mover.y > 0.6f) Recuperacion(mover);
+            else if (mover.y < -0.6f) Contraataque();
             else Especial();
         }
         else if (b_Ataque)
@@ -286,6 +296,7 @@ public class Luchador : MonoBehaviour
             if (Mathf.Abs(mover.x) > 0.3f) MirandoDerecha = mover.x > 0f;
             if (!EnSuelo) IniciarAtaque(mover.y > 0.6f ? datos.arriba : datos.aereo);
             else if (mover.y > 0.6f) IniciarAtaque(datos.arriba);
+            else if (m_TiempoCorriendo > 0.2f && Mathf.Abs(mover.x) > 0.5f && Mathf.Sign(mover.x) == Mathf.Sign(m_Vel.x)) AtaqueCarrera();
             else
             {
                 // Esperar un instante: si se suelta es golpe normal, si se mantiene se carga el smash
@@ -339,6 +350,7 @@ public class Luchador : MonoBehaviour
         m_Tiempo = 0f;
         m_EsEspecial = especial;
         m_EsRecuperacion = recuperacion;
+        m_EsCarrera = m_EsContra = false;
         m_Disparos = 0;
         m_Golpeados.Clear();
         int n = Mathf.Max(1, m_Anim.Cuadros(a.anim));
@@ -364,6 +376,13 @@ public class Luchador : MonoBehaviour
             }
             else m_Vel.x = Mathf.MoveTowards(m_Vel.x, 0f, 30f * dt);
         }
+        else if (m_EsCarrera)
+        {
+            // Se desliza y va frenando, levantando polvo
+            m_Vel.x = Mathf.MoveTowards(m_Vel.x, 0f, datos.velocidad * 2.6f * dt);
+            m_RelojPolvo -= dt;
+            if (EnSuelo && Mathf.Abs(m_Vel.x) > 1.5f && m_RelojPolvo <= 0f) { Efectos.Polvo(transform.position); m_RelojPolvo = 0.07f; }
+        }
         else if (EnSuelo) m_Vel.x = Mathf.MoveTowards(m_Vel.x, 0f, 30f * dt);
         else if (!m_EsRecuperacion) m_Vel.x = Mathf.MoveTowards(m_Vel.x, mover.x * datos.velocidadAire, 20f * dt);
 
@@ -378,7 +397,8 @@ public class Luchador : MonoBehaviour
         }
         else if (activo) RevisarGolpes();
 
-        if (m_Tiempo >= m_Ataque.duracion)
+        // (si un contraataque lo golpeó en este mismo cuadro ya no está atacando)
+        if (estado == Estado.Atacando && m_Tiempo >= m_Ataque.duracion)
         {
             estado = m_EsRecuperacion && !EnSuelo ? Estado.Indefenso : Estado.Normal;
             m_Mult = 1f;
@@ -440,6 +460,66 @@ public class Luchador : MonoBehaviour
         m_SaltoCortado = true;
         Efectos.Anillo(transform.position, color, 0.9f);
         Sonido.Efecto("sfx_recuperacion", 0.6f);
+    }
+
+    // Atacar mientras corre: se lanza hacia adelante con el ataque lateral
+    private void AtaqueCarrera()
+    {
+        IniciarAtaque(datos.carrera);
+        m_EsCarrera = true;
+        m_Vel.x = (MirandoDerecha ? 1f : -1f) * datos.velocidad * 1.4f;
+        m_TiempoCorriendo = 0f;
+        m_RelojPolvo = 0f;
+        Efectos.Polvo(transform.position);
+    }
+
+    // Abajo + especial: se pone en guardia; si lo golpean en la ventana, devuelve el golpe
+    private void Contraataque()
+    {
+        estado = Estado.Contra;
+        m_Tiempo = 0f;
+        m_Vel.x *= 0.3f;
+        Efectos.Anillo(transform.position + Vector3.up * datos.cuerpo.y * 0.5f, Color.white, 1.2f);
+        Sonido.Efecto("sfx_magia", 0.6f);
+    }
+
+    private void EstadoContra(float dt)
+    {
+        m_Tiempo += dt;
+        m_Vel.x = Mathf.MoveTowards(m_Vel.x, 0f, (EnSuelo ? 50f : 10f) * dt);
+        if (m_Tiempo >= ContraFin) estado = Estado.Normal;   // si nadie lo golpeó, queda abierto un momento
+    }
+
+    private void Contraatacar(Luchador atacante, Ataque recibido, float mult)
+    {
+        MirarHacia(atacante.transform.position.x);
+        float dir = MirandoDerecha ? 1f : -1f;
+        // El golpe de vuelta es más fuerte que el que recibió
+        var c = datos.contra;
+        var golpe = new Ataque
+        {
+            anim = c.anim, duracion = c.duracion, activoDesde = c.activoDesde, activoHasta = c.activoHasta,
+            cajaCentro = c.cajaCentro, cajaTamano = c.cajaTamano, crecimiento = c.crecimiento, angulo = c.angulo, sonido = c.sonido,
+            dano = Mathf.Max(c.dano, recibido.dano * mult * 1.3f),
+            baseKb = Mathf.Max(c.baseKb, recibido.baseKb * mult * 1.2f),
+        };
+        IniciarAtaque(golpe);
+        m_EsContra = true;
+        Vector3 pecho = transform.position + Vector3.up * datos.cuerpo.y * 0.55f;
+        Efectos.Anillo(pecho, Color.white, 2.2f);
+        Sonido.Efecto("sfx_escudo", 0.9f, 0f);
+
+        // Si el atacante está cerca le llega el golpe; si fue un proyectil de lejos, solo se bloquea
+        Vector2 d = atacante.transform.position - transform.position;
+        if (Mathf.Abs(d.x) < 2.6f && Mathf.Abs(d.y) < 2f)
+        {
+            m_Golpeados.Add(atacante);
+            if (atacante.RecibirGolpe(golpe, this, 1f, dir))
+            {
+                m_Congelado = Mathf.Min(0.2f, 0.05f + golpe.dano * 0.006f);
+                m_Combate.Sacudir(0.6f);
+            }
+        }
     }
 
     private void Disparar()
@@ -513,6 +593,12 @@ public class Luchador : MonoBehaviour
     public bool RecibirGolpe(Ataque a, Luchador atacante, float mult, float dir)
     {
         if (estado == Estado.Fuera || Invencible) return false;
+        if (estado == Estado.Atacando && m_EsContra) return false;   // mientras devuelve el golpe no lo tocan
+        if (ContraActivo && atacante != null && atacante != this)
+        {
+            Contraatacar(atacante, a, mult);
+            return true;
+        }
         float lag = Mathf.Min(0.2f, 0.05f + a.dano * mult * 0.006f);
         Vector3 punto = transform.position + new Vector3(-dir * datos.cuerpo.x * 0.3f, datos.cuerpo.y * 0.55f, 0f);
 
@@ -597,14 +683,19 @@ public class Luchador : MonoBehaviour
         if (estado == Estado.Indefenso) c *= new Color(0.6f, 0.6f, 0.72f, 1f);
         if (Invencible && estado != Estado.Rodando) c.a = Mathf.Repeat(Time.time * 10f, 1f) > 0.5f ? 0.45f : 1f;
         if (estado == Estado.Rodando) c.a = 0.55f;
+        if (estado == Estado.Contra) c *= new Color(0.8f, 0.9f, 1f, 1f);
         m_Sr.color = c;
 
-        m_Escudo.enabled = estado == Estado.Escudo;
+        // El anillo del escudo también sirve de destello blanco durante la ventana del contraataque
+        bool contra = ContraActivo;
+        m_Escudo.enabled = estado == Estado.Escudo || contra;
         if (m_Escudo.enabled)
         {
             // El sprite del escudo mide 2 unidades; se encoge cuando se gasta
-            float s = Mathf.Lerp(0.35f, 1f, Escudo01) * datos.cuerpo.y * 1.15f / 2f;
-            m_Escudo.transform.localScale = Vector3.one * s;
+            float s = contra ? 1.25f : Mathf.Lerp(0.35f, 1f, Escudo01) * 1.15f;
+            m_Escudo.transform.localScale = Vector3.one * s * datos.cuerpo.y / 2f;
+            m_Escudo.color = contra ? new Color(1f, 1f, 1f, 0.45f + 0.45f * Mathf.PingPong(Time.time * 10f, 1f))
+                                    : new Color(color.r, color.g, color.b, 0.75f);
         }
 
         switch (estado)
@@ -626,6 +717,10 @@ public class Luchador : MonoBehaviour
                 else m_Anim.Fijar("idle", 0);
                 break;
             case Estado.Rodando: m_Anim.Reproducir("run", 16f, true); break;
+            case Estado.Contra:
+                if (m_Anim.Tiene("shield")) m_Anim.Fijar("shield", m_Anim.Cuadros("shield") - 1);
+                else m_Anim.Fijar(datos.lateral.anim, 0);
+                break;
             case Estado.Aturdido:
             case Estado.EscudoRoto: m_Anim.Reproducir("hurt", 8f, false); break;
         }

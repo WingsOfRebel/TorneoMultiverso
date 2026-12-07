@@ -29,6 +29,8 @@ Se juega de 2 a 4 jugadores, mezclando teclado, mandos y bots. En el menú se el
 | Ataque (dirección + ataque cambia el golpe) | F | K o Num1 | Cuadrado / X |
 | Smash (mantener ataque para cargar) | F | K o Num1 | Mantener Cuadrado / X, o stick derecho |
 | Especial (arriba + especial = recuperación) | G | L o Num2 | Triángulo / Y o Círculo / B |
+| Contraataque | S + G | ↓ + L | Abajo + Triángulo / Y o Círculo / B |
+| Ataque en carrera | Correr + F | Correr + K | Correr + Cuadrado / X |
 | Escudo (escudo + lado = rodar) | H | Ñ o Num3 | L1, R1, L2 o R2 |
 | Pausa | Esc | Esc | Options / Start |
 

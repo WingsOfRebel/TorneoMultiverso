@@ -52,6 +52,8 @@ public class DatosLuchador : ScriptableObject
 
     [Header("Movimientos")]
     public Ataque jab, lateral, arriba, aereo, smash, especial, recuperacion;
+    public Ataque carrera;   // atacar mientras corre
+    public Ataque contra;    // golpe de vuelta del contraataque
     public TipoEspecial tipoEspecial;
     public string sonidoEspecial = "sfx_embestida";
 
