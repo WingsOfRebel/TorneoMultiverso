@@ -1,0 +1,10 @@
+Scripts de Python que se usaron para preparar el arte y el sonido del juego.
+No hacen falta para jugar ni para abrir el proyecto en Unity.
+
+preparar_arte.py   Corta las tiras de los paquetes de CraftPix en cuadros, los centra, amplía los de 48 px,
+                   calcula las cajas de golpe y genera Assets/Resources/luchadores.json y los retratos.
+limpiar_bordes.py  Borra los pedazos de cuadros vecinos que quedaron pegados en el borde de algunos cuadros.
+crear_efectos.py   Dibuja la onda de energía y los destellos (en blanco; el juego los pinta de color).
+generar_audio.py   Genera la música y los efectos de sonido, y recorta las frases del narrador.
+
+Necesitan Python 3 con Pillow y NumPy. Las rutas de arriba de cada script apuntan a la carpeta del proyecto.

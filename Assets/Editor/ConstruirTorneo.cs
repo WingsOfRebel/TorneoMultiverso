@@ -32,6 +32,8 @@ public static class ConstruirTorneo
         public string id, nombre, titulo, mundo, historia;
         public float peso = 100, velocidad = 6, salto = 12.5f, fuerza = 1f;
         public string jab = "attack1", lateral = "attack2", arriba = "attack3", aereo = "attack2", smash = "attack3", especial = "attack1";
+        public string onda;                    // animación para lanzar la onda (si no se pone, usa la del golpe rápido)
+        public Color colorOnda = Color.white;  // color de la onda de energía
         public TipoEspecial tipo = TipoEspecial.Embestida;
         public string sonidoEsp = "sfx_embestida";
         public float durEsp = 0.5f;
@@ -44,43 +46,43 @@ public static class ConstruirTorneo
 
     private static readonly Def[] Defs =
     {
-        new Def { id = "Lenador", nombre = "Leñador", titulo = "El Hacha del Bosque", mundo = "Bosque de Pinos (juego de plataformas, Semana 6)",
+        new Def { id = "Lenador", nombre = "Leñador", titulo = "El Hacha del Bosque", mundo = "Bosque de Pinos", colorOnda = new Color(0.35f, 1f, 0.45f),
             historia = "Protegía su bosque de las máquinas del Barón de Vapor. Cuando un portal se abrió entre los pinos, tomó su hacha y lo cruzó para demostrar que la fuerza de un leñador vale en cualquier mundo.",
             peso = 110, velocidad = 5.6f, salto = 12.5f, fuerza = 1.08f, jab = "attack1", lateral = "attack2", arriba = "attack3", aereo = "attack2", smash = "attack1", especial = "attack2" },
-        new Def { id = "Ladron", nombre = "Ladrón de Tumbas", titulo = "El Saqueador Veloz", mundo = "Minas abandonadas (juego de plataformas, Semana 6)",
+        new Def { id = "Ladron", nombre = "Ladrón de Tumbas", titulo = "El Saqueador Veloz", mundo = "Minas abandonadas", colorOnda = new Color(1f, 0.82f, 0.3f),
             historia = "Vive de lo que encuentra bajo tierra. Escuchó que el campeón del torneo se lleva un tesoro de otro mundo, y nadie corre más rápido que él cuando hay oro de por medio.",
             peso = 85, velocidad = 6.8f, salto = 13.2f, fuerza = 0.92f, jab = "attack1", lateral = "attack2", arriba = "attack3", aereo = "attack1", smash = "attack2", especial = "attack3" },
-        new Def { id = "Baron", nombre = "Barón de Vapor", titulo = "Señor de la Fábrica", mundo = "Fábrica de vapor (juego de plataformas, Semana 6)",
-            historia = "El villano del juego de plataformas. Su armadura de vapor lo hace lento pero muy pesado. Entró al torneo para llevar sus máquinas a todos los mundos.",
+        new Def { id = "Baron", nombre = "Barón de Vapor", titulo = "Señor de la Fábrica", mundo = "Fábrica de vapor", colorOnda = new Color(1f, 0.55f, 0.15f),
+            historia = "El dueño de la fábrica y el villano de su mundo. Su armadura de vapor lo hace lento pero muy pesado. Entró al torneo para llevar sus máquinas a todos los mundos.",
             peso = 125, velocidad = 4.8f, salto = 11.5f, fuerza = 1.15f, jab = "attack1", lateral = "attack3", arriba = "attack2", aereo = "attack3", smash = "attack2", especial = "attack1",
             tipo = TipoEspecial.Proyectil, sonidoEsp = "sfx_vapor", proyectil = "vapor", pVel = 7, pVida = 0.55f, pEscala = 1f, pDano = 7, pKb = 6, pCrec = 0.07f, pAng = 50, pCaja = new Vector2(1.2f, 0.7f) },
-        new Def { id = "Kaito", nombre = "Kaito", titulo = "Puño del Amanecer", mundo = "Aldea de la Montaña",
+        new Def { id = "Kaito", colorOnda = new Color(1f, 0.38f, 0.2f), nombre = "Kaito", titulo = "Puño del Amanecer", mundo = "Aldea de la Montaña",
             historia = "Un peleador que entrena desde niño solo con sus manos. No usa armas: dice que un verdadero guerrero solo necesita voluntad. Vino al torneo a medirse con los mejores.",
             peso = 100, velocidad = 6.2f, salto = 13f, fuerza = 1f, jab = "attack1", lateral = "attack2", arriba = "attack2", aereo = "attack2", smash = "attack3", especial = "attack1" },
-        new Def { id = "Takeshi", nombre = "Takeshi", titulo = "La Espada Silenciosa", mundo = "Aldea de la Montaña",
+        new Def { id = "Takeshi", colorOnda = new Color(0.35f, 0.65f, 1f), nombre = "Takeshi", titulo = "La Espada Silenciosa", mundo = "Aldea de la Montaña",
             historia = "Guardián de un templo que juró proteger una espada legendaria. Cree que el torneo es la prueba final de su honor y no piensa perder.",
             peso = 105, velocidad = 5.6f, salto = 12.5f, fuerza = 1.06f, jab = "attack3", lateral = "attack1", arriba = "attack2", aereo = "attack3", smash = "attack2", especial = "attack1" },
-        new Def { id = "Kage", nombre = "Kage", titulo = "La Sombra Veloz", mundo = "Aldea de la Montaña",
+        new Def { id = "Kage", colorOnda = new Color(0.72f, 0.42f, 1f), nombre = "Kage", titulo = "La Sombra Veloz", mundo = "Aldea de la Montaña",
             historia = "Un ninja que se mueve sin hacer ruido. Nadie sabe quién lo envió al torneo ni qué busca en realidad. Es ligero y muy rápido, pero sale volando con facilidad.",
             peso = 82, velocidad = 7.2f, salto = 13.8f, fuerza = 0.9f, jab = "attack2", lateral = "attack1", arriba = "attack3", aereo = "attack2", smash = "attack1", especial = "attack3" },
-        new Def { id = "Lucian", nombre = "Lucian", titulo = "El Vampiro Converso", mundo = "Castillo de la Noche Eterna",
+        new Def { id = "Lucian", colorOnda = new Color(0.75f, 0.92f, 1f), nombre = "Lucian", titulo = "El Vampiro Converso", mundo = "Castillo de la Noche Eterna",
             historia = "Era un caballero hasta que la Condesa lo convirtió en vampiro. Pelea para recuperar su humanidad, aunque cada noche le cuesta más resistir.",
             peso = 108, velocidad = 5.4f, salto = 12.4f, fuerza = 1.05f, jab = "attack2", lateral = "attack3", arriba = "attack3", aereo = "attack2", smash = "attack1", especial = "attack1" },
-        new Def { id = "Carmilla", nombre = "Carmilla", titulo = "La Condesa de Sangre", mundo = "Castillo de la Noche Eterna",
+        new Def { id = "Carmilla", colorOnda = new Color(0.95f, 0.15f, 0.3f), nombre = "Carmilla", titulo = "La Condesa de Sangre", mundo = "Castillo de la Noche Eterna",
             historia = "La dueña del castillo. Lanza esferas de sangre desde lejos y prefiere que otros se ensucien las manos. Quiere sentarse en el trono del multiverso.",
             peso = 90, velocidad = 5.4f, salto = 12.6f, fuerza = 0.98f, jab = "attack1", lateral = "attack2", arriba = "attack4", aereo = "attack1", smash = "attack4", especial = "attack2",
             tipo = TipoEspecial.Proyectil, sonidoEsp = "sfx_magia", proyectil = "sangre", pVel = 9, pVida = 1f, pEscala = 1f, pDano = 9, pKb = 5, pCrec = 0.08f, pAng = 40, pCaja = new Vector2(0.6f, 0.6f) },
-        new Def { id = "Lilith", nombre = "Lilith", titulo = "La Joven Vampira", mundo = "Castillo de la Noche Eterna",
+        new Def { id = "Lilith", colorOnda = new Color(1f, 0.45f, 0.8f), nombre = "Lilith", titulo = "La Joven Vampira", mundo = "Castillo de la Noche Eterna",
             historia = "La más joven del castillo. Se escapó para conocer el mundo y terminó en el torneo. Es ágil y atrevida, y le encanta provocar a la Condesa.",
             peso = 88, velocidad = 6.4f, salto = 13.4f, fuerza = 0.95f, jab = "attack1", lateral = "attack2", arriba = "attack4", aereo = "attack3", smash = "attack1", especial = "attack2" },
-        new Def { id = "Vito", nombre = "Vito", titulo = "El Pistolero", mundo = "La Ciudad de la Niebla",
+        new Def { id = "Vito", colorOnda = new Color(1f, 0.95f, 0.35f), nombre = "Vito", titulo = "El Pistolero", mundo = "La Ciudad de la Niebla",
             historia = "El jefe de la banda de la ciudad. Nunca pelea limpio y siempre guarda una bala de sobra. Para él, el torneo es solo otro negocio.",
             peso = 98, velocidad = 5.8f, salto = 12.4f, fuerza = 1f, jab = "attack1", lateral = "attack1", arriba = "attack1", aereo = "attack1", smash = "attack1", especial = "shot",
             tipo = TipoEspecial.Proyectil, sonidoEsp = "sfx_disparo", durEsp = 0.4f, proyectil = "bala", pVel = 18, pVida = 0.8f, pEscala = 1.4f, pDano = 5, pKb = 3, pCrec = 0.03f, pAng = 15, pCaja = new Vector2(0.45f, 0.25f) },
-        new Def { id = "Bruno", nombre = "Bruno", titulo = "El Matón", mundo = "La Ciudad de la Niebla",
+        new Def { id = "Bruno", colorOnda = new Color(0.3f, 1f, 0.85f), nombre = "Bruno", titulo = "El Matón", mundo = "La Ciudad de la Niebla",
             historia = "El brazo fuerte de la banda de Vito. No le gustan las armas: prefiere arreglarlo todo a puñetazos. Es pesado y difícil de sacar del escenario.",
             peso = 118, velocidad = 5.2f, salto = 11.8f, fuerza = 1.12f, jab = "attack2", lateral = "attack1", arriba = "attack3", aereo = "attack2", smash = "attack1", especial = "attack3" },
-        new Def { id = "Sal", nombre = "Sal", titulo = "Metralla", mundo = "La Ciudad de la Niebla",
+        new Def { id = "Sal", colorOnda = new Color(0.3f, 0.9f, 1f), nombre = "Sal", titulo = "Metralla", mundo = "La Ciudad de la Niebla",
             historia = "Carga su ametralladora a todas partes. Lo que le falta de puntería lo compensa con cantidad de balas: su especial dispara una ráfaga de tres.",
             peso = 100, velocidad = 5.4f, salto = 12.2f, fuerza = 0.95f, jab = "attack1", lateral = "attack1", arriba = "attack1", aereo = "attack1", smash = "attack1", especial = "shot",
             tipo = TipoEspecial.Proyectil, sonidoEsp = "sfx_disparo", durEsp = 0.7f, proyectil = "bala", pVel = 16, pVida = 0.7f, pEscala = 1.4f, pDano = 3, pKb = 2, pCrec = 0.025f, pAng = 12, pRafaga = 3, pCaja = new Vector2(0.45f, 0.25f) },
@@ -297,6 +299,10 @@ public static class ConstruirTorneo
             d.contra.activoDesde = 0;
             d.contra.activoHasta = Tira(j, def.smash).n - 1;
             d.contra.cajaTamano *= 1.25f;
+
+            // Onda de energía (especial solo): se lanza con la animación del golpe rápido; el daño lo hace el proyectil
+            d.onda = CrearAtaque(j, def.onda ?? def.jab, 0.5f, 8f, 5f, 0.075f, 35f, "sfx_golpe_medio", f, "frente");
+            d.colorOnda = def.colorOnda;
             d.tipoEspecial = def.tipo;
             d.sonidoEspecial = def.sonidoEsp;
             if (def.tipo == TipoEspecial.Embestida)
@@ -344,9 +350,9 @@ public static class ConstruirTorneo
             plataformas = new[] { new Vector3(-3.5f, 2.3f, 4f), new Vector3(3.5f, 2.3f, 4f), new Vector3(0f, 4.4f, 4f) } },
         new DefEscenario { nombre = "Salón del Dragón", homenaje = "Destino final: un piso grande y plano", tema = "fabrica", fondo = 2, ancho = 18f,
             plataformas = new Vector3[0] },
-        new DefEscenario { nombre = "Selva Luciérnaga", homenaje = "Homenaje al bosque del Leñador (Semana 6)", tema = "bosque", fondo = 3, ancho = 15f,
+        new DefEscenario { nombre = "Selva Luciérnaga", homenaje = "Bosque de noche con una plataforma en el centro", tema = "bosque", fondo = 3, ancho = 15f,
             plataformas = new[] { new Vector3(0f, 2.6f, 5f) } },
-        new DefEscenario { nombre = "Cripta Olvidada", homenaje = "Homenaje a la cripta del Cazador (FPS y realidad aumentada)", tema = "mina", fondo = 4, ancho = 13f,
+        new DefEscenario { nombre = "Cripta Olvidada", homenaje = "Cripta antigua con dos plataformas a los lados", tema = "mina", fondo = 4, ancho = 13f,
             plataformas = new[] { new Vector3(-3.2f, 2.2f, 3.5f), new Vector3(3.2f, 2.2f, 3.5f) } },
     };
 
@@ -461,6 +467,11 @@ public static class ConstruirTorneo
         cat.blanco = S(Arte + "/UI/blanco.png");
         cat.chispa = S(Arte + "/UI/chispa.png");
         cat.polvo = Secuencia(Arte + "/Efectos", "polvo");
+        cat.brillo = S(Arte + "/UI/brillo.png");
+        cat.destello = S(Arte + "/UI/destello.png");
+        cat.ondaHalo = Secuencia(Arte + "/Efectos", "onda_halo");
+        cat.ondaNucleo = Secuencia(Arte + "/Efectos", "onda_nucleo");
+        if (cat.ondaHalo.Length == 0 || cat.brillo == null) Log("AVISO: faltan los sprites de la onda o del brillo (corre crear_efectos.py)");
         EditorUtility.SetDirty(cat);
         Log($"Catálogo: {luchadores.Length} luchadores, {escenarios.Length} escenarios");
     }

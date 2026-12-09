@@ -15,8 +15,8 @@ MonoBehaviour:
   id: Baron
   nombre: "Bar\xF3n de Vapor"
   titulo: "Se\xF1or de la F\xE1brica"
-  mundo: "F\xE1brica de vapor (juego de plataformas, Semana 6)"
-  historia: "El villano del juego de plataformas. Su armadura de vapor lo hace lento pero muy pesado. Entr\xF3 al torneo para llevar sus m\xE1quinas a todos los mundos."
+  mundo: "F\xE1brica de vapor"
+  historia: "El due\xF1o de la f\xE1brica y el villano de su mundo. Su armadura de vapor lo hace lento pero muy pesado. Entr\xF3 al torneo para llevar sus m\xE1quinas a todos los mundos."
   retrato: {fileID: 21300000, guid: 04440be0f4765134e945afc41fda4278, type: 3}
   animaciones:
   - nombre: attack1
@@ -201,6 +201,19 @@ MonoBehaviour:
     crecimiento: 0.13
     angulo: 38
     sonido: sfx_golpe_fuerte
+  onda:
+    anim: attack1
+    duracion: 0.5
+    activoDesde: 3
+    activoHasta: 4
+    cajaCentro: {x: 0.4375, y: 0.7708333}
+    cajaTamano: {x: 0.79333335, y: 1.26875}
+    dano: 9.2
+    baseKb: 5.75
+    crecimiento: 0.075
+    angulo: 35
+    sonido: sfx_golpe_medio
+  colorOnda: {r: 1, g: 0.55, b: 0.15, a: 1}
   tipoEspecial: 1
   sonidoEspecial: sfx_vapor
   proyectil:

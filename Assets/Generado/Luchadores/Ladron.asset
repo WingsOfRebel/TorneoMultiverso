@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Ladron
   nombre: "Ladr\xF3n de Tumbas"
   titulo: El Saqueador Veloz
-  mundo: Minas abandonadas (juego de plataformas, Semana 6)
+  mundo: Minas abandonadas
   historia: "Vive de lo que encuentra bajo tierra. Escuch\xF3 que el campe\xF3n del torneo se lleva un tesoro de otro mundo, y nadie corre m\xE1s r\xE1pido que \xE9l cuando hay oro de por medio."
   retrato: {fileID: 21300000, guid: d1dcda0561c755044a844712edd43e1e, type: 3}
   animaciones:
@@ -201,6 +201,19 @@ MonoBehaviour:
     crecimiento: 0.13
     angulo: 38
     sonido: sfx_golpe_fuerte
+  onda:
+    anim: attack1
+    duracion: 0.5
+    activoDesde: 3
+    activoHasta: 4
+    cajaCentro: {x: 0.45833334, y: 0.7395834}
+    cajaTamano: {x: 0.8866667, y: 1.246875}
+    dano: 7.36
+    baseKb: 4.6
+    crecimiento: 0.075
+    angulo: 35
+    sonido: sfx_golpe_medio
+  colorOnda: {r: 1, g: 0.82, b: 0.3, a: 1}
   tipoEspecial: 0
   sonidoEspecial: sfx_embestida
   proyectil: []

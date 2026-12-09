@@ -54,6 +54,8 @@ public class DatosLuchador : ScriptableObject
     public Ataque jab, lateral, arriba, aereo, smash, especial, recuperacion;
     public Ataque carrera;   // atacar mientras corre
     public Ataque contra;    // golpe de vuelta del contraataque
+    public Ataque onda;      // especial normal: onda de energía (tipo hadouken)
+    public Color colorOnda = Color.white;
     public TipoEspecial tipoEspecial;
     public string sonidoEspecial = "sfx_embestida";
 

@@ -205,6 +205,19 @@ MonoBehaviour:
     crecimiento: 0.13
     angulo: 38
     sonido: sfx_golpe_fuerte
+  onda:
+    anim: attack1
+    duracion: 0.5
+    activoDesde: 2
+    activoHasta: 3
+    cajaCentro: {x: 0.39583334, y: 0.9583333}
+    cajaTamano: {x: 0.74666667, y: 1.6187499}
+    dano: 8
+    baseKb: 5
+    crecimiento: 0.075
+    angulo: 35
+    sonido: sfx_golpe_medio
+  colorOnda: {r: 1, g: 0.38, b: 0.2, a: 1}
   tipoEspecial: 0
   sonidoEspecial: sfx_embestida
   proyectil: []

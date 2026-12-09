@@ -28,10 +28,12 @@ Se juega de 2 a 4 jugadores, mezclando teclado, mandos y bots. En el menú se el
 | Bajar de plataforma, caída rápida | S | ↓ | Abajo |
 | Ataque (dirección + ataque cambia el golpe) | F | K o Num1 | Cuadrado / X |
 | Smash (mantener ataque para cargar) | F | K o Num1 | Mantener Cuadrado / X, o stick derecho |
-| Especial (arriba + especial = recuperación) | G | L o Num2 | Triángulo / Y o Círculo / B |
+| Onda de energía (especial solo) | G | L o Num2 | Triángulo / Y o Círculo / B |
+| Especial propio (lado + especial) | A/D + G | ←/→ + L | Lado + Triángulo / Círculo |
+| Recuperación (arriba + especial) | W + G | ↑ + L | Arriba + Triángulo / Círculo |
 | Contraataque | S + G | ↓ + L | Abajo + Triángulo / Y o Círculo / B |
 | Ataque en carrera | Correr + F | Correr + K | Correr + Cuadrado / X |
-| Escudo (escudo + lado = rodar) | H | Ñ o Num3 | L1, R1, L2 o R2 |
+| Escudo (escudo + lado = rodar; hay que esperar un momento para volver a rodar) | H | Ñ o Num3 | L1, R1, L2 o R2 |
 | Pausa | Esc | Esc | Options / Start |
 
 ## Abrir el proyecto
@@ -62,5 +64,5 @@ Assets/
 - Personajes, efectos y fondos: paquetes gratuitos de [CraftPix.net](https://craftpix.net/) (3 Character Sprite Sheets, Free Shinobi Sprites, Free Vampire Pixel Sprites, Free Gangster Pixel Character Sprite Sheets y Free Pixel Art Fantasy Game Battlegrounds).
 - Narrador: [Mr. Happy - Video Game Announcer](https://opengameart.org/content/mr-happy-video-game-announcer) por VoiceBosch, licencia CC-BY-SA 4.0.
 - Fuente: Press Start 2P por CodeMan38, licencia SIL Open Font License (`Assets/Arte/Fuentes/OFL.txt`).
-- Tiles de los escenarios: de nuestro juego de plataformas de la Semana 6.
+- Tiles de los escenarios, onda de energía y destellos: pixel art propio, hecho por código.
 - Música y efectos de sonido: generados por código por el equipo.

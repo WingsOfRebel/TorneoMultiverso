@@ -64,8 +64,11 @@ public static class Efectos
     public static void Golpe(Vector3 pos, float fuerza, Color color)
     {
         var cat = Catalogo.I;
-        var e = Crear(cat.chispa, pos, Color.white, 0.5f + fuerza * 0.04f, 0.14f, 22);
-        if (e != null) { e.escalaFinal = 1.7f; e.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 90f)); }
+        // Brillo de color debajo de la chispa para que el golpe se note más
+        var b = Crear(cat.brillo, pos, new Color(color.r, color.g, color.b, 0.75f), 0.45f + fuerza * 0.05f, 0.2f, 21);
+        if (b != null) b.escalaFinal = 1.6f;
+        var e = Crear(cat.chispa, pos, Color.white, 0.6f + fuerza * 0.05f, 0.18f, 22);
+        if (e != null) { e.escalaFinal = 1.8f; e.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 90f)); }
         int n = 3 + Mathf.Min(12, (int)(fuerza / 3f));
         for (int i = 0; i < n; i++)
         {
@@ -91,6 +94,27 @@ public static class Efectos
     {
         var e = Crear(Catalogo.I.escudo, pos, new Color(color.r, color.g, color.b, 0.9f), 0.15f * tam, 0.3f, 21);
         if (e != null) e.escalaFinal = 4f;
+    }
+
+    // Destello grande: brillo de color, estrella blanca y anillo (recuperación, onda, contraataque...)
+    public static void Destello(Vector3 pos, Color color, float tam)
+    {
+        var cat = Catalogo.I;
+        var b = Crear(cat.brillo, pos, new Color(color.r, color.g, color.b, 0.9f), 0.7f * tam, 0.35f, 23);
+        if (b != null) b.escalaFinal = 1.8f;
+        var s = Crear(cat.destello, pos, Color.white, 1.1f * tam, 0.28f, 24);
+        if (s != null) { s.escalaFinal = 0.25f; s.transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 45f)); }
+        var a = Crear(cat.escudo, pos, new Color(color.r, color.g, color.b, 1f), 0.25f * tam, 0.38f, 22);
+        if (a != null) a.escalaFinal = 4.5f;
+    }
+
+    // Copia que se desvanece de un sprite (estela de la onda o imagen fantasma del luchador)
+    public static void Estela(Sprite s, Vector3 pos, Color color, bool flip, float escala, float vida = 0.2f, int orden = 9)
+    {
+        var e = Crear(s, pos, color, escala, vida, orden);
+        if (e == null) return;
+        e.escalaFinal = 0.85f;
+        e.GetComponent<SpriteRenderer>().flipX = flip;
     }
 
     public static void Humo(Vector3 pos)

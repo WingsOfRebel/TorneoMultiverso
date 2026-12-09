@@ -35,11 +35,11 @@ MonoBehaviour:
     prefab: {fileID: 825287696328944167, guid: 04b0ead5aa19485489c0dded242db0d7, type: 3}
     vista: {fileID: 21300000, guid: e27d101f47e5cb94cb4e11c4d94f0423, type: 3}
   - nombre: "Selva Luci\xE9rnaga"
-    homenaje: "Homenaje al bosque del Le\xF1ador (Semana 6)"
+    homenaje: Bosque de noche con una plataforma en el centro
     prefab: {fileID: 3013979368635560428, guid: 3194b8e40a1891343b5c36ae8dcf1020, type: 3}
     vista: {fileID: 21300000, guid: 42d7d9827bd0b4f49a6737320b740fda, type: 3}
   - nombre: Cripta Olvidada
-    homenaje: Homenaje a la cripta del Cazador (FPS y realidad aumentada)
+    homenaje: Cripta antigua con dos plataformas a los lados
     prefab: {fileID: 3393199742499740370, guid: cab4bccb84083534c83faf038fc5f05f, type: 3}
     vista: {fileID: 21300000, guid: 426b3f3be39f9c44ca723664dff97c6a, type: 3}
   fuente: {fileID: 12800000, guid: e173a784fc92c8c4483f82ca61c7418e, type: 3}
@@ -47,6 +47,8 @@ MonoBehaviour:
   punto: {fileID: 21300000, guid: e9f6f9d7ef9c1914e888cf878a5012c5, type: 3}
   blanco: {fileID: 21300000, guid: 8013a5fad73cc8f4ba1d9230715996a0, type: 3}
   chispa: {fileID: 21300000, guid: 8f1645553f71ba648b1ef8cd6ebb9885, type: 3}
+  brillo: {fileID: 21300000, guid: f93b6a1c88c4e7f4dbe6ab62d4b71422, type: 3}
+  destello: {fileID: 21300000, guid: 76b6812ed2a9cf54a83138c82894857a, type: 3}
   polvo:
   - {fileID: 21300000, guid: b7717ee80f7dae24289692e5a2fc7bc3, type: 3}
   - {fileID: 21300000, guid: 05ff5ffb8b66cf74a8d166391f24b3cc, type: 3}
@@ -54,3 +56,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 76875f1b016656340b5efb1204162f3a, type: 3}
   - {fileID: 21300000, guid: 8ad951b309e054840ad80f8bd69061b9, type: 3}
   - {fileID: 21300000, guid: 474f1a78b4dbca5479f7654008b69828, type: 3}
+  ondaHalo:
+  - {fileID: 21300000, guid: 3f76d117ab32242438657d89605fc60c, type: 3}
+  - {fileID: 21300000, guid: 4bec123f1cd69a3459c70d2e72fc2e4c, type: 3}
+  - {fileID: 21300000, guid: 9d43d4fb1fa2e6e439721b349714b15e, type: 3}
+  - {fileID: 21300000, guid: 9ef912526ff1349408cc3b36f01ce173, type: 3}
+  ondaNucleo:
+  - {fileID: 21300000, guid: 970a8aaf2ad6af242bb3b8ad3c45bc0f, type: 3}
+  - {fileID: 21300000, guid: f6f815bca74a6e344a5ebc23f40dca5c, type: 3}
+  - {fileID: 21300000, guid: 644a20ea83bcc5543a6537551e6ee7d3, type: 3}
+  - {fileID: 21300000, guid: 46d1cb3dbac88ab42b2c261f00af7d6c, type: 3}

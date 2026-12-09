@@ -17,8 +17,8 @@ public class Catalogo : ScriptableObject
     public DatosLuchador[] luchadores;
     public EscenarioInfo[] escenarios;
     public Font fuente;
-    public Sprite escudo, punto, blanco, chispa;
-    public Sprite[] polvo;
+    public Sprite escudo, punto, blanco, chispa, brillo, destello;
+    public Sprite[] polvo, ondaHalo, ondaNucleo;
 
     private static Catalogo s_Instancia;
     public static Catalogo I

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Bot sencillo: persigue al rival más cercano, ataca de cerca, a veces carga un smash o ataca en carrera,
-// dispara si tiene proyectil, se cubre con el escudo o contraataca, y trata de volver al escenario si lo sacan.
+// lanza su onda o su proyectil de lejos, se cubre con el escudo o contraataca, y trata de volver al escenario si lo sacan.
 public class IA : MonoBehaviour
 {
     private Luchador m_Yo;
@@ -85,9 +85,11 @@ public class IA : MonoBehaviour
             // No tirarse del borde persiguiendo
             if ((p.x < esc.BordeIzq + 0.7f && lado < 0) || (p.x > esc.BordeDer - 0.7f && lado > 0)) mover.x = 0f;
             m_C.deseoMover = mover;
-            if (m_Yo.datos.tipoEspecial == TipoEspecial.Proyectil && Mathf.Abs(d2.y) < 1f && Mathf.Abs(d2.x) > 3f && Random.value < 0.12f)
+            if (Mathf.Abs(d2.y) < 1f && Mathf.Abs(d2.x) > 3f && Random.value < 0.12f)
             {
-                m_C.deseoMover = new Vector2(lado * 0.4f, 0f);
+                // De lejos: su proyectil propio (lado + especial) o la onda de energía (especial solo)
+                bool propio = m_Yo.datos.tipoEspecial == TipoEspecial.Proyectil && Random.value < 0.5f;
+                m_C.deseoMover = new Vector2(lado * (propio ? 1f : 0.4f), 0f);
                 m_C.PulsarEspecial();
             }
             else if (m_Yo.EnSuelo && mover.x != 0f && Mathf.Abs(d2.x) < 3f && Mathf.Abs(d2.y) < 0.8f
@@ -104,7 +106,7 @@ public class IA : MonoBehaviour
             if (d2.y > 1.1f) { m_C.deseoMover = new Vector2(0f, 1f); m_C.PulsarAtaque(0.05f); }
             else if (r < 0.5f) { if (Random.value < 0.5f) m_C.deseoMover = new Vector2(lado, 0f); m_C.PulsarAtaque(0.05f); }
             else if (r < 0.7f) m_C.PulsarAtaque(Random.Range(0.3f, 0.8f));
-            else if (r < 0.8f) m_C.PulsarEspecial();
+            else if (r < 0.8f) { m_C.deseoMover = new Vector2(lado, 0f); m_C.PulsarEspecial(); }   // especial propio
             else if (r < 0.88f) m_C.PulsarSalto(0.15f);
         }
     }

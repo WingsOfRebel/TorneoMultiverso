@@ -491,6 +491,8 @@ public class MenuPrincipal : MonoBehaviour
             "Smash:      Stick derecho\n\n" +
             "TÉCNICAS\n\n" +
             "Mantén ataque: SMASH cargado\n" +
+            "Especial solo: onda de energía\n" +
+            "Lado + especial: especial propio\n" +
             "Arriba + especial: recuperación\n" +
             "Abajo + especial: contraataque\n" +
             "Corriendo + ataque: ataque en carrera\n" +
@@ -517,7 +519,7 @@ public class MenuPrincipal : MonoBehaviour
             "Profesor: Iván Mendoza\n\n" +
             "ARTE\n" +
             "Personajes y fondos: CraftPix.net (paquetes gratuitos)\n" +
-            "Tiles: del juego de plataformas de la Semana 6\n\n" +
+            "Tiles y efectos de energía: pixel art propio\n\n" +
             "SONIDO\n" +
             "Narrador: Mr. Happy, de VoiceBosch (CC-BY-SA 4.0)\n" +
             "Música y efectos: hechos por código para este juego\n" +
